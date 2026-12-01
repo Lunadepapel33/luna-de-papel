@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7d2b33">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icono-32.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taller">
+<script>try{var _a=localStorage.getItem('taller-aspecto');if(_a&&_a!=='claro')document.documentElement.dataset.tema=_a}catch(e){}</script>
+<title>Taller de cajitas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--fondo:#f7f1e8;--papel:#fffaf2;--tinta:#3a2a26;--suave:#7a675f;--vino:#7d2b33;--vino2:#a3414a;--linea:#e2d5c3;--oro:#b08a4a;--ok:#2f6b4f;--sobre:#fff;--campo:#fff;--campo2:var(--campo2);--sel:var(--sel);--halo:#7d2b3328;--mal:var(--mal);--okf:var(--okf);--malf:var(--malf);--barra:var(--barra);--linea2:var(--linea2);--sombra:#3a2a2620;--lienzo:var(--fondo)}
+:root[data-tema=oscuro]{color-scheme:dark;--fondo:#1b1716;--papel:#262120;--tinta:#f1e7dc;--suave:#b5a79c;--vino:#e59aa1;--vino2:#f0b3b8;--linea:#40373a;--oro:#c9a45c;--ok:#8fd0ae;--sobre:#1b1716;--campo:#1f1b1a;--campo2:#2c2624;--sel:#3d282b;--halo:#e59aa140;--mal:#ff9d8f;--okf:#1f2e27;--malf:#3a2220;--barra:#262120f2;--linea2:#352e2b;--sombra:#00000066;--lienzo:var(--fondo)}
+:root[data-tema=mistico]{color-scheme:dark;--fondo:#12122b;--papel:#1c1b3f;--tinta:#ece8ff;--suave:#aaa4da;--vino:#b99aff;--vino2:#d2bcff;--linea:#38347a;--oro:#e3c98a;--ok:#8fe0d0;--sobre:#15122e;--campo:#17163a;--campo2:#25215a;--sel:#2f2868;--halo:#b99aff48;--mal:#ff9db5;--okf:#173340;--malf:#3a1e3a;--barra:#1c1b3ff2;--linea2:#2b2760;--sombra:#00000070;--lienzo:linear-gradient(160deg,#0f1a40 0%,#1b1247 55%,#2c1654 100%) fixed}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--lienzo);color:var(--tinta);font-family:'Nunito Sans',system-ui,sans-serif;font-size:16px;line-height:1.45;padding:0 16px calc(96px + env(safe-area-inset-bottom,0px))}
+header{max-width:1180px;margin:0 auto;padding:18px 0 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.7rem;margin:0;color:var(--vino)}
+header span{color:var(--suave);font-size:.95rem}
+main{max-width:1180px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:start}#vista{position:sticky;top:12px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;border-radius:14px}}
+section,details.sec{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:14px 14px 16px;margin-bottom:14px}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:'▾';color:var(--vino);font-size:1.1rem;transition:transform .15s}
+details.sec:not([open])>summary::after{transform:rotate(-90deg)}
+details.sec:not([open]){padding-bottom:14px}
+details.sec:not([open])>summary h2{margin:0}
+details.sec>summary h2{margin-bottom:10px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.12rem;margin:0 0 10px;color:var(--vino);display:flex;gap:8px;align-items:center}
+h2 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--vino);color:var(--sobre);font:700 .8rem 'Nunito Sans',sans-serif}
+.formas{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.formas button{border:1.5px solid var(--linea);background:var(--campo);border-radius:12px;padding:8px 4px 7px;font:600 .82rem 'Nunito Sans',sans-serif;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.grupos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.grupos button{border:1.5px solid var(--linea);background:var(--campo);border-radius:999px;padding:6px 12px;font:700 .82rem 'Nunito Sans',sans-serif;color:var(--suave);cursor:pointer}
+.grupos button[aria-pressed=true]{background:var(--vino);border-color:var(--vino);color:var(--sobre)}
+.formas button svg{width:40px;height:40px;stroke:var(--vino);fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.formas button[aria-pressed=true]{border-color:var(--vino);background:var(--sel);box-shadow:0 0 0 2px var(--halo)}
+.medidas{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+label{font-size:.82rem;font-weight:700;color:var(--suave);display:flex;flex-direction:column;gap:4px}
+input[type=number],input[type=text],input[type=password],select{font:600 1rem 'Nunito Sans',sans-serif;color:var(--tinta);padding:9px 10px;border:1.5px solid var(--linea);border-radius:10px;background:var(--campo);width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #b08a4a88;outline-offset:1px}
+.nota{font-size:.84rem;color:var(--suave);margin:8px 0 0}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--linea);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--campo);padding:8px 16px;font:700 .9rem 'Nunito Sans',sans-serif;color:var(--suave);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--vino);color:var(--sobre)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:10px 0}
+.slot{border:1.5px solid var(--linea);border-radius:10px;background:var(--campo);padding:5px;cursor:pointer;font:700 .72rem 'Nunito Sans',sans-serif;color:var(--suave);display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:center}
+.slot i,.pap i{display:block;height:44px;border-radius:6px;background:#eee center/cover;border:1px solid #0001}
+.slot[aria-pressed=true]{border-color:var(--vino);color:var(--vino);box-shadow:0 0 0 2px var(--halo)}
+.paps{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.pap{border:0;padding:0;background:none;cursor:pointer;border-radius:8px}
+.pap i{height:58px}
+#paps h3,#stks h3{grid-column:1/-1;margin:10px 0 4px;font:700 .8rem 'Nunito Sans',sans-serif;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.chip{border:1.5px solid var(--vino);background:var(--sel);color:var(--vino);border-radius:999px;padding:6px 12px;font:700 .85rem 'Nunito Sans',sans-serif;cursor:pointer}
+.chip b{margin-left:4px}
+.stks{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:8px}
+.stk{position:relative;border:2px solid transparent;border-radius:10px;padding:0;background:#fff;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.stk img{width:100%;height:100%;object-fit:contain;display:block}
+.stk.esp{font:700 .78rem 'Nunito Sans',sans-serif;color:var(--vino);border-color:var(--linea);background:var(--campo2)}
+.med i{background-size:contain;background-repeat:no-repeat;background-color:var(--sobre);display:grid;place-items:center;font:700 1.1rem Georgia,serif;color:var(--vino);font-style:normal}
+.stk[aria-pressed=true]{border-color:var(--vino);box-shadow:0 0 0 2px var(--halo)}
+.stk em{position:absolute;top:2px;left:2px;min-width:18px;height:18px;border-radius:9px;background:var(--vino);color:var(--sobre);font:700 .68rem/18px 'Nunito Sans',sans-serif;text-align:center;font-style:normal;padding:0 4px}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:.92rem;color:var(--tinta);font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--vino)}
+.mini{border:1.5px solid var(--linea);background:var(--campo);border-radius:10px;padding:8px 12px;font:700 .85rem 'Nunito Sans',sans-serif;color:var(--vino);cursor:pointer}
+#vista section{padding:12px}
+#hojas{display:grid;gap:12px}
+#hojas img{width:100%;height:auto;display:block;border:1px solid var(--linea);border-radius:8px;background:#fff;box-shadow:0 6px 18px var(--sombra)}
+#aviso{margin:0 0 10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:.92rem;background:var(--okf);color:var(--ok)}
+#aviso.mal{background:var(--malf);color:var(--mal)}
+#barra{position:fixed;left:0;right:0;bottom:0;background:var(--campo)af2f2;backdrop-filter:blur(6px);border-top:1px solid var(--linea);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;z-index:5}
+#barra button{flex:1;max-width:240px;border:0;border-radius:12px;padding:13px 10px;font:700 .95rem 'Nunito Sans',sans-serif;cursor:pointer;background:var(--vino);color:var(--sobre)}
+#barra button.sec{background:var(--campo);color:var(--vino);border:1.5px solid var(--vino)}
+#barra button:disabled{opacity:.45}
+#enlaces{max-width:860px;margin:0 auto}
+#enlaces details{border:1px solid var(--linea);border-radius:10px;background:var(--campo);margin-bottom:8px}
+#enlaces summary{cursor:pointer;padding:10px 12px;font-weight:700;color:var(--vino)}
+#enlaces summary small{color:var(--suave);font-weight:600}
+#enlaces h3{margin:8px 12px 2px;font:700 .74rem 'Nunito Sans',sans-serif;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.enl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 12px;border-top:1px solid var(--linea2)}
+.enl span{flex:1;min-width:140px;font-size:.93rem}
+.enl a{font:700 .82rem 'Nunito Sans',sans-serif;color:var(--suave)}
+#puerta{position:fixed;inset:0;z-index:20;background:var(--fondo);display:flex;align-items:center;justify-content:center;padding:16px}
+#puerta form{width:100%;max-width:340px;background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:26px 22px;text-align:center;box-shadow:0 18px 50px var(--sombra)}
+#puerta h1{margin-bottom:6px}
+#puerta p{margin:0 0 14px;color:var(--suave)}
+#puerta input{text-align:center;letter-spacing:.3em;font-size:1.2rem}
+#puerta button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:12px;background:var(--vino);color:var(--sobre);font:700 1rem 'Nunito Sans',sans-serif;cursor:pointer}
+#puerta small{display:block;min-height:1.3em;margin-top:8px;color:var(--mal);font-weight:700}
+[hidden]{display:none!important}
+#aspecto button{padding:8px 10px;font-size:.82rem}
+@media(max-width:560px){header .seg{margin-left:0!important}}
+</style>
+</head>
+<body>
+<div id="puerta" hidden><form id="fpuerta" autocomplete="off"><h1>Taller de cajitas</h1><p>Entrá con tu contraseña</p><input id="clave" type="password" inputmode="numeric" aria-label="Contraseña" autofocus><button>Entrar</button><small id="perr" role="alert"></small></form></div>
+<header><h1>Taller de cajitas</h1><span>Pedidos personalizados · Candela Luna</span><div class="seg" id="aspecto" style="margin-left:auto" role="group" aria-label="Tema de la app"><button type="button" data-v="claro">☀ Claro</button><button type="button" data-v="oscuro">☾ Oscuro</button><button type="button" data-v="mistico">✦ Místico</button></div><div class="seg" id="modo"><button type="button" data-v="taller" aria-pressed="true">Taller</button><button type="button" data-v="enlaces" aria-pressed="false">Enlaces</button></div></header>
+<div id="enlaces" hidden><section><h2>Enlaces de entrega</h2>
+<p class="nota" style="margin:0 0 10px">Son los enlaces que le mandás a quien ya pagó. Buscá por producto o por tema y tocá «Copiar».</p>
+<input type="text" id="enl-q" placeholder="Buscar: navidad, agenda, washi, hadas…" aria-label="Buscar enlaces">
+<div id="enl-lista" style="margin-top:12px"></div></section></div>
+<main id="taller">
+<div id="panel">
+<details class="sec" open data-k="1"><summary><h2><b>1</b>Forma</h2></summary><div class="grupos" id="grupos"></div><div class="formas" id="formas"></div></details>
+<details class="sec" open data-k="2"><summary><h2><b>2</b>Medidas</h2></summary><div class="medidas" id="medidas"></div><p class="nota" id="ayuda"></p>
+<div class="fila" style="margin-top:10px"><span class="nota" style="margin:0">Hoja</span><div class="seg" id="hoja"><button type="button" data-v="A4" aria-pressed="true">A4</button><button type="button" data-v="A3" aria-pressed="false">A3</button></div></div></details>
+<details class="sec" open data-k="3"><summary><h2><b>3</b>Papeles</h2></summary><label>Colecciones (podés mezclar hasta 4)<select id="tema"><option value="">＋ Agregar colección…</option></select></label><div class="fila" id="cols" style="margin-top:8px"></div>
+<p class="nota">Tocá una parte de la caja y después el papel que querés ponerle.</p>
+<div class="slots" id="slots"></div><div id="paps"></div>
+<div class="fila" style="margin-top:10px"><label class="chk"><input type="color" id="liso" value="#f3e3d3" style="width:44px;height:34px;padding:0;border:0;background:none">Usar color liso en esa parte</label></div></details>
+<details class="sec" open data-k="4"><summary><h2><b>4</b>Stickers y texto</h2></summary>
+<label class="chk"><input type="checkbox" id="conmed" checked>Poner medallones con stickers</label>
+<div id="medbox"><p class="nota"><b>1.</b> Tocá un medallón. <b>2.</b> Tocá el sticker que querés ponerle. «Vacío» lo saca y «En blanco» deja el círculo libre para pegar un logo.</p>
+<div class="slots" id="meds"></div><div class="stks" id="stks"></div></div>
+<div class="fila" style="margin-top:10px"><button type="button" class="mini" id="blogo">Subir logo o imagen</button><button type="button" class="mini" id="bsinlogo" hidden>Quitar logo</button><input type="file" id="flogo" accept="image/*" hidden></div>
+<label style="margin-top:12px">Texto para un medallón (opcional)<input type="text" id="texto" maxlength="40" placeholder="Ej.: Feliz Navidad · Sofi"></label></details>
+<details class="sec" open data-k="5"><summary><h2><b>5</b>Pedido</h2></summary><label>Nombre de la clienta o del pedido<input type="text" id="cliente" maxlength="40" placeholder="Ej.: Silvina velas"></label>
+<label class="chk" style="margin-top:12px"><input type="checkbox" id="marca">Muestra con marca de agua (para mandar antes del pago)</label></details>
+</div>
+<div id="vista"><section><p id="aviso">Cargando…</p><div id="hojas"></div></section></div>
+</main>
+<div id="barra"><button id="bpdf" disabled>Descargar PDF</button><button id="bjpg" class="sec" disabled>JPG</button><button id="bshare" class="sec" disabled hidden>Compartir</button></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), R3=Math.sqrt(3), rad=g=>g*Math.PI/180;
+const ORO='rgb(176,138,74)', OSC='rgb(60,52,48)';
+/* ---------- llave ---------- */
+let KEY=null, META=null;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), a64=u=>btoa(String.fromCharCode(...u));
+async function probar(raw){const c=b64(META.check);const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);try{await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},k,c.slice(12))}catch(e){return false}KEY=k;try{localStorage.setItem('taller-llave',a64(raw))}catch(e){}return true}
+async function conCodigo(code){const n=code.toLowerCase().replace(/[^a-z0-9]/g,'');const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(n),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(META.salt),iterations:META.iter,hash:'SHA-256'},base,256);return probar(new Uint8Array(bits))}
+async function entrar(){META=await (await fetch('llave.json',{cache:'no-cache'})).json();let g=null;try{g=localStorage.getItem('taller-llave')}catch(e){}if(g&&await probar(b64(g)))return;
+  $('#puerta').hidden=false;await new Promise(ok=>{$('#fpuerta').onsubmit=async e=>{e.preventDefault();$('#perr').textContent='Abriendo…';if(await conCodigo($('#clave').value)){$('#puerta').hidden=true;ok()}else{$('#perr').textContent='Esa contraseña no es';$('#clave').select()}}})}
+async function abrir(url){const r=await fetch(url);if(!r.ok)throw new Error('no está '+url);const d=new Uint8Array(await r.arrayBuffer());const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},KEY,d.slice(12));const u=URL.createObjectURL(new Blob([p],{type:'image/jpeg'}));const im=new Image();im.src=u;await im.decode();return im}
+async function abrirTexto(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error('no está '+url);const d=new Uint8Array(await r.arrayBuffer());return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},KEY,d.slice(12)))}
+/* ---------- enlaces de entrega ---------- */
+let ENL=null;const llano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+async function verEnlaces(){const box=$('#enl-lista');if(!ENL){box.textContent='Cargando…';try{ENL=JSON.parse(await abrirTexto('enlaces.enc'))}catch(e){box.textContent='No pude traer los enlaces: '+e.message;return}}pintarEnlaces()}
+function pintarEnlaces(){if(!ENL)return;const q=llano($('#enl-q').value.trim()).split(/\s+/).filter(Boolean),box=$('#enl-lista');box.innerHTML='';let total=0;
+  for(const sec of ENL){const base=llano(sec.titulo),its=sec.items.filter(it=>{const t=base+' '+llano(it.t+' '+it.g);return q.every(p=>t.includes(p))});if(!its.length)continue;total+=its.length;
+    const d=document.createElement('details');d.open=q.length>0;d.innerHTML=`<summary>${sec.titulo} <small>(${its.length})</small></summary>`;let g=null;
+    for(const it of its){if(it.g!==g){g=it.g;if(g){const h=document.createElement('h3');h.textContent=g;d.appendChild(h)}}
+      const r=document.createElement('div');r.className='enl';const sp=document.createElement('span');sp.textContent=it.t;const b=document.createElement('button');b.type='button';b.className='mini';b.textContent='Copiar';
+      b.onclick=async()=>{try{await navigator.clipboard.writeText(it.u)}catch(e){const ta=document.createElement('textarea');ta.value=it.u;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1600)};
+      const a=document.createElement('a');a.href=it.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir';r.append(sp,b);if(sec.msg&&!/^ZIP/.test(it.g)){const c=document.createElement('button');c.type='button';c.className='mini';c.textContent='Con mensaje';c.title='Copia el mensaje sugerido con el enlace adentro';c.onclick=async()=>{const tx=sec.msg.replace('[ENLACE]',it.u);try{await navigator.clipboard.writeText(tx)}catch(e){const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}c.textContent='¡Copiado!';setTimeout(()=>c.textContent='Con mensaje',1600)};r.append(c)}r.append(a);d.appendChild(r)}
+    box.appendChild(d)}
+  if(!total)box.textContent='No encontré nada con esas palabras.'}
+function ponerModo(v){document.querySelectorAll('#modo button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.v===v));$('#taller').hidden=v!=='taller';$('#barra').hidden=v!=='taller';$('#enlaces').hidden=v!=='enlaces';if(v==='enlaces')verEnlaces()}
+/* ---------- estado ---------- */
+const SLOTS={p1:'Paredes',p2:'Laterales',tapa:'Tapa / techo',det:'Detalle',aletas:'Fondo y aletas'};
+const ST={forma:'caja',m:{},hoja:'A4',tema:null,cols:[],papel:{},logo:null,texto:'',asig:[],ma:0,gi:0,gv:0,ii:3,nom:'',med:true,marca:false,cliente:'',slot:'p1'};
+let TEMAS=[], RUN={mi:0,main:-1,ks:[]}, SHEETS=[];
+const COLS={};const plano=()=>ST.cols.flatMap(n=>COLS[n].stks);
+function valorMed(i,k){let a=ST.asig[i];const fl=plano();if(a instanceof Image&&!fl.includes(a))a=null;if(a===undefined||a===null)a=fl.length?fl[k%fl.length]:'nada';if(a==='texto'&&!ST.texto.trim())a='nada';if(a==='logo'&&!ST.logo)a='nada';return a}
+/* ---------- hoja ---------- */
+const tiles=new Map();
+function tile(img,s){const key=img.src+'|'+s;if(tiles.has(key))return tiles.get(key);if(img._rep){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);tiles.set(key,c);return c}const w0=img._an?img._an/25.4*300:1100,w=Math.round(w0*s),h=Math.round(img.naturalHeight*w0/img.naturalWidth*s);const c=document.createElement('canvas');c.width=2*w;c.height=2*h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);x.save();x.translate(2*w,0);x.scale(-1,1);x.drawImage(img,0,0,w,h);x.restore();x.save();x.translate(0,2*h);x.scale(1,-1);x.drawImage(img,0,0,w,h);x.restore();x.save();x.translate(2*w,2*h);x.scale(-1,-1);x.drawImage(img,0,0,w,h);x.restore();tiles.set(key,c);return c}
+class Rec{constructor(){this.a=[1e9,1e9,-1e9,-1e9];this.meds=[];this.ks=[]}
+  _(pts){for(const [x,y] of pts){const a=this.a;if(x<a[0])a[0]=x;if(y<a[1])a[1]=y;if(x>a[2])a[2]=x;if(y>a[3])a[3]=y}}
+  cara(p){this._(p)}solapa(p){this._(p)}corte(p){this._(p)}pliegue(){}poly(p){this._(p)}rect(a,b,c,d){this._([[a,b],[c,d]])}rrect(a,b,c,d){this._([[a,b],[c,d]])}disco(){}linea(){}texto(){}
+  etq(cx,cy,w,a,k){this._([[cx-w/2,cy-a/2],[cx+w/2,cy+a/2]]);this.meds.push(Math.min(w,a));this.ks.push(k)}
+  medallon(cx,cy,d,k){this._([[cx-d/2,cy-d/2],[cx+d/2,cy+d/2]]);this.meds.push(d);this.ks.push(k)}}
+class Hoja{constructor(W,H,dpi){this.Wmm=W;this.Hmm=H;this.k=dpi/25.4;this.s=dpi/300;const c=this.c=document.createElement('canvas');c.width=Math.round(W*this.k);c.height=Math.round(H*this.k);const x=this.x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);this.ox=0;this.oy=0;this.cortes=[];this.pliegues=[];this.recorte=null;this.uniones=[];x.lineJoin='round';x.lineCap='butt'}
+  P(q){return [(q[0]+this.ox)*this.k,(q[1]+this.oy)*this.k]}
+  path(pts,cerrar=true){const x=this.x;x.beginPath();pts.forEach((q,i)=>{const [a,b]=this.P(q);i?x.lineTo(a,b):x.moveTo(a,b)});if(cerrar)x.closePath()}
+  cara(pts,slot){const x=this.x,p=ST.papel[slot]||{color:'#eee'};x.save();this.path(pts);x.clip();if(p.img){const pt=x.createPattern(tile(p.img,this.s),'repeat');pt.setTransform(new DOMMatrix().translate(this.ox*this.k,this.oy*this.k));x.fillStyle=pt}else x.fillStyle=p.color;x.fillRect(0,0,this.c.width,this.c.height);x.restore()}
+  poly(pts,o={}){const x=this.x;this.path(pts,o.cerrar!==false);if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.strokeStyle=o.stroke;x.lineWidth=(o.lw||3)*this.s;x.stroke()}}
+  rect(a,b,c,d,o){this.poly([[a,b],[c,b],[c,d],[a,d]],o)}
+  rrect(a,b,c,d,r,o={}){const x=this.x,[x0,y0]=this.P([a,b]),[x1,y1]=this.P([c,d]);x.beginPath();x.roundRect(x0,y0,x1-x0,y1-y0,r*this.k);if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.strokeStyle=o.stroke;x.lineWidth=(o.lw||3)*this.s;x.stroke()}}
+  disco(cx,cy,r,o={}){const x=this.x,[a,b]=this.P([cx,cy]);x.beginPath();x.arc(a,b,r*this.k,0,7);if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.strokeStyle=o.stroke;x.lineWidth=(o.lw||3)*this.s;x.stroke()}}
+  linea(pts,color,lw){this.poly(pts,{stroke:color,lw,cerrar:false})}
+  texto(t,cx,cy,alto,color){const x=this.x,[a,b]=this.P([cx,cy]);x.font=`bold ${alto*this.k}px Georgia,serif`;x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a,b)}
+  solapa(pts,texto=true){const x=this.x;this.poly(pts,{fill:'rgb(240,233,220)'});if(!texto)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const cx=xs.reduce((a,b)=>a+b)/xs.length,cy=ys.reduce((a,b)=>a+b)/ys.length;const alto=Math.max(...ys)-Math.min(...ys),ancho=Math.max(...xs)-Math.min(...xs);const [a,b]=this.P([cx,cy]);x.save();x.translate(a,b);if(alto>ancho)x.rotate(-Math.PI/2);x.font=`bold ${34*this.s}px Arial,sans-serif`;x.fillStyle='rgb(150,135,110)';x.textAlign='center';x.textBaseline='middle';x.fillText('PEGAR',0,0);x.restore()}
+  corte(pts,cerrar=true){const q=pts.map(p=>this.P(p));if(cerrar)q.push(q[0]);q.r=this.recorte;this.cortes.push(q)}
+  pliegue(a,b){const q=[this.P(a),this.P(b)];q.r=this.recorte;this.pliegues.push(q)}
+  rec(r){const x=this.x,k=this.k;x.save();if(r){x.beginPath();x.rect(r[0]*k,r[1]*k,r[2]*k,r[3]*k);x.clip()}}
+  medallon(cx,cy,diam,k,ang=0){const i=RUN.mi++;if(!ST.med)return;const v=valorMed(i,k);if(v==='nada')return;const esTexto=v==='texto';
+    const x=this.x,[a,b]=this.P([cx,cy]),r=diam/2*this.k,s=this.s,T=v instanceof Image?v._col.t:ST.tema;x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=`rgb(${T.bg})`;x.fill();x.strokeStyle=`rgb(${T.tinta})`;x.lineWidth=7*s;x.stroke();x.beginPath();x.arc(a,b,Math.max(1,r-16*s),0,7);x.strokeStyle=ORO;x.lineWidth=3*s;x.stroke();
+    x.save();x.translate(a,b);x.rotate(-rad(ang));
+    if(esTexto){const pal=ST.texto.trim().split(/\s+/);let lineas=[ST.texto.trim()];if(pal.length>1){const best=[];let cur='';const obj=Math.ceil(ST.texto.length/(pal.length>3?3:2));for(const w of pal){if(cur&&(cur+' '+w).length>obj){best.push(cur);cur=w}else cur=cur?cur+' '+w:w}best.push(cur);lineas=best}
+      let fs=r*.5;x.textAlign='center';x.textBaseline='middle';x.fillStyle=`rgb(${T.tinta})`;for(;fs>6;fs*=.94){x.font=`italic 600 ${fs}px Georgia,serif`;if(Math.max(...lineas.map(l=>x.measureText(l).width))<=r*1.5&&lineas.length*fs*1.15<=r*1.3)break}
+      lineas.forEach((l,j)=>x.fillText(l,0,(j-(lineas.length-1)/2)*fs*1.15))}
+    else if(v!=='blanco'){const g=v==='logo'?ST.logo:v,lado=r*1.46,e=Math.min(lado/g.naturalWidth,lado/g.naturalHeight);if(g===ST.logo){x.beginPath();x.arc(0,0,Math.max(1,r-18*s),0,7);x.clip()}x.drawImage(g,-g.naturalWidth*e/2,-g.naturalHeight*e/2,g.naturalWidth*e,g.naturalHeight*e)}
+    x.restore()}
+  etq(cx,cy,w,a,k,panel){const i=RUN.mi++;if(!ST.med)return;const v=valorMed(i,k);if(v==='nada'||v==='blanco')return;const x=this.x,[px,py]=this.P([cx,cy]),K=this.k;
+    if(v==='texto'){const t=ST.texto.trim();let fs=a*.56*K;x.textAlign='center';x.textBaseline='middle';x.fillStyle=`rgb(${ST.tema.tinta})`;for(;fs>5;fs*=.94){x.font=`italic 600 ${fs}px Georgia,serif`;if(x.measureText(t).width<=w*K)break}x.fillText(t,px,py)}
+    else{const g=v==='logo'?ST.logo:v,e=Math.min(w*K/g.naturalWidth,a*.92*K/g.naturalHeight);if(g!==ST.logo&&panel)this.rrect(...panel,{fill:`rgb(${g._col.t.bg})`,stroke:ORO,lw:3});x.save();x.drawImage(g,px-g.naturalWidth*e/2,py-g.naturalHeight*e/2,g.naturalWidth*e,g.naturalHeight*e);x.restore()}}
+  cerrar(titulo,pasos){const x=this.x,s=this.s,k=this.k;
+    for(const pl of this.pliegues){const [[x1,y1],[x2,y2]]=pl;this.rec(pl.r);const L=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.floor(L/(34*s))),seg=L/n;x.setLineDash([seg*.55,seg*.45]);x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.strokeStyle='#fff';x.lineWidth=5*s;x.stroke();x.strokeStyle='rgb(70,60,55)';x.lineWidth=2*s;x.stroke();x.restore()}
+    x.setLineDash([]);x.strokeStyle=OSC;x.lineWidth=4*s;for(const c of this.cortes){this.rec(c.r);x.strokeStyle=OSC;x.lineWidth=4*s;x.beginPath();c.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();x.restore()}
+    const AZ='rgb(20,120,140)',rot=(tx,px,py,g)=>{x.save();x.translate(px,py);x.rotate(g);x.font=`bold ${26*s}px Arial,sans-serif`;x.fillStyle=AZ;x.textAlign='center';x.textBaseline='middle';x.fillText(tx,0,0);x.restore()};
+    for(const u of this.uniones){const X0=u.x*k,Y0=u.y*k,X1=(u.x+u.w)*k,Y1=(u.y+u.h)*k,o=OV*k,t=u.t;x.lineWidth=3*s;x.strokeStyle=AZ;
+      if(t.der){x.fillStyle='rgba(255,255,255,.6)';x.fillRect(X1-o,Y0,o,Y1-Y0);x.setLineDash([18*s,12*s]);x.beginPath();x.moveTo(X1-o,Y0);x.lineTo(X1-o,Y1);x.stroke();x.setLineDash([]);rot('PEGAR ACÁ LA HOJA QUE SIGUE',X1-o/2,(Y0+Y1)/2,-Math.PI/2)}
+      if(t.aba){x.fillStyle='rgba(255,255,255,.6)';x.fillRect(X0,Y1-o,X1-X0,o);x.setLineDash([18*s,12*s]);x.beginPath();x.moveTo(X0,Y1-o);x.lineTo(X1,Y1-o);x.stroke();x.setLineDash([]);rot('PEGAR ACÁ LA HOJA QUE SIGUE',(X0+X1)/2,Y1-o/2,0)}
+      if(t.izq){x.beginPath();x.moveTo(X0,Y0);x.lineTo(X0,Y1);x.stroke();rot('✂ cortar por esta línea y pegar sobre la franja de la hoja anterior',X0-3.2*k,(Y0+Y1)/2,-Math.PI/2)}
+      if(t.arr){x.beginPath();x.moveTo(X0,Y0);x.lineTo(X1,Y0);x.stroke();rot('✂ cortar por esta línea y pegar sobre la franja de la hoja anterior',(X0+X1)/2,Y0-3.2*k,0)}}
+    const W=this.c.width,H=this.c.height;x.textBaseline='top';x.textAlign='left';x.fillStyle=`rgb(${ST.tema.tinta})`;x.font=`bold ${58*s}px Georgia,serif`;x.fillText(titulo,10*k,H-13.5*k);
+    x.textAlign='right';x.fillStyle='rgb(110,100,94)';x.font=`${32*s}px Georgia,serif`;const ley='— cortar     - - - doblar     © Candela Luna';x.fillText(ley,W-10*k,H-7*k);const libre=W-20*k-x.measureText(ley).width-8*k;
+    x.textAlign='left';x.fillStyle='rgb(80,70,64)';let fs=34*s;for(;fs>14*s;fs*=.96){x.font=`${fs}px Georgia,serif`;if(x.measureText(pasos).width<=libre)break}x.fillText(pasos,10*k,H-7*k);
+    if(ST.marca){x.save();x.globalAlpha=.2;x.fillStyle=`rgb(${ST.tema.tinta})`;x.font=`bold ${120*s}px Georgia,serif`;x.textAlign='center';x.translate(W/2,H/2);x.rotate(-.5);for(let j=-4;j<=4;j++)for(let i=-2;i<=2;i++)x.fillText('MUESTRA · © Candela Luna',i*2100*s+(j%2)*900*s,j*520*s);x.restore()}}}
+function arco(p0,p1,f,n=28){const [x0,y0]=p0,[x1,y1]=p1,L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L,o=[];for(let i=0;i<=n;i++){const t=i/n;o.push([x0+(x1-x0)*t+nx*f*4*t*(1-t),y0+(y1-y0)*t+ny*f*4*t*(1-t)])}return o}
+function aleta(h,p,q,c,prof,slot){const L=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L;let nx=-uy,ny=ux;if((p[0]+q[0])/2*nx+(p[1]+q[1])/2*ny<c[0]*nx+c[1]*ny){nx=-nx;ny=-ny}
+  const pts=[[p[0]+ux,p[1]+uy],[p[0]+ux*7+nx*prof,p[1]+uy*7+ny*prof],[q[0]-ux*7+nx*prof,q[1]-uy*7+ny*prof],[q[0]-ux,q[1]-uy]];slot?h.cara(pts,slot):h.solapa(pts,false);h.corte([p,...pts,q],false);h.pliegue(p,q)}
+/* ---------- formas ---------- */
+const cm=v=>(Math.round(v)/10).toFixed(1).replace('.',',').replace(',0','');
+const FORMAS={
+caja:{n:'Caja con tapa',ico:'<path d="M8 16l12-6 12 6v14l-12 6-12-6z"/><path d="M8 16l12 6 12-6M20 22v14"/>',campos:[['w','Ancho',4.8],['p','Fondo',4.8],['alto','Alto',4.8]],slots:['p1','p2','tapa','aletas'],def:{p1:'A',p2:'C',tapa:'B',aletas:'H'},
+  ayuda:'Sirve para cubos, cajas rectangulares y budineras. Si no entra en una hoja, se divide sola en partes que se pegan.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces y pegá la solapa lateral. Metés primero las aletas y después la tapa con su lengüeta. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){const f=ws=>h=>cajaTira(h,m,ws);return [[f([0,1,2,3])],[f([0,1]),f([2,3])],[f([0]),f([1]),f([2]),f([3])]]}},
+hexagonal:{n:'Hexagonal',ico:'<path d="M20 5l13 7.5v15L20 35 7 27.5v-15z"/><path d="M7 12.5L20 20l13-7.5M20 20v15"/>',campos:[['d','Ancho interior (entre lados)',5.2],['alto','Alto',6.4]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'E',p2:'C',tapa:'A',det:'H',aletas:'H'},
+  ayuda:'El ancho interior es el espacio real entre dos lados planos. Para una vela redonda poné su diámetro más 0,4 cm.',
+  pasos:m=>`Cortá, marcá los dobleces y pegá la solapa. Pegá el fondo sobre las aletas de abajo; la tapa cierra metiendo sus tres aletas. ${cm(m.d)} cm entre lados (${cm(m.d*2/R3)} de punta a punta) x ${cm(m.alto)} de alto.`,
+  variantes(m){const fo=h=>{const a=m.d/R3,s=m.d/2,hx=[[0,0],[a,0],[1.5*a,s],[a,2*s],[0,2*s],[-a/2,s]];h.cara(hx,'det');h.corte(hx)};return [[h=>hexTira(h,m,6,0,true),fo],[h=>hexTira(h,m,3,0,true),h=>hexTira(h,m,3,3,false),fo]]}},
+casita:{n:'Casita',ico:'<path d="M6 19L20 6l14 13"/><path d="M9 17v17h22V17"/><path d="M17 34V24h6v10M26 22h3v3h-3z"/>',campos:[['w','Frente',5.4],['p','Fondo',4.6],['alto','Alto de pared',6.8],['gh','Alto del techo',4.2]],slots:['p1','p2','tapa','aletas'],def:{p1:'B',p2:'C',tapa:'A',aletas:'H'},
+  ayuda:'Con puerta, ventanas y techo a dos aguas aparte. Se puede colgar con un hilo.',
+  pasos:m=>`Cortá las dos piezas, marcá los dobleces y pegá la solapa. Doblá el techo y pegalo sobre las pestañas. Se llena por abajo. ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto+m.gh)} cm.`,
+  variantes(m){return [[h=>casaCuerpo(h,m),h=>casaTecho(h,m)]]}},
+tapasep:{n:'Caja con tapa aparte',ico:'<path d="M8 20h24v14H8z"/><path d="M6 12h28v6H6z"/>',campos:[['w','Ancho',10],['p','Fondo',7],['alto','Alto',4],['tapa','Alto de la tapa',2.5]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'A',p2:'C',tapa:'E',det:'B',aletas:'H'},
+  ayuda:'Base y tapa por separado, como una caja de zapatos: para budines, alfajores, velas y jabones. La tapa sale 2 mm más grande para que calce.',
+  pasos:m=>`Cortá las dos piezas, marcá los dobleces, levantá las paredes y pegá las pestañas de las esquinas por dentro. Interior ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>bandejaP(h,m.w,m.p,m.alto,{c:'aletas',a:'p1',b:'p2'},0),h=>bandejaP(h,m.w+2,m.p+2,m.tapa,{c:'tapa',a:'det',b:'det'},5)]]}},
+fosforos:{n:'Cajón (fósforos)',ico:'<path d="M5 14h22v14H5z"/><path d="M27 17h8v8h-8M12 14v14"/>',campos:[['w','Ancho',6],['p','Largo',9],['alto','Alto',2.5]],slots:['p1','p2','det','aletas'],def:{p1:'A',p2:'C',det:'B',aletas:'H'},
+  ayuda:'Una funda y una bandeja que desliza adentro. Queda muy fina para souvenirs, bombones y jabones.',
+  pasos:m=>`Funda: marcá los dobleces y pegá la solapa. Bandeja: levantá las paredes y pegá las pestañas por dentro. La bandeja desliza dentro de la funda. Interior ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>funda(h,m),h=>bandejaP(h,m.w,m.p,m.alto,{c:'aletas',a:'det',b:'det'},0)]]}},
+maletin:{n:'Maletín con manija',ico:'<path d="M8 18h24v17H8z"/><path d="M8 18l5-7h14l5 7M16 11V7h8v4"/>',campos:[['w','Ancho',7.5],['p','Fondo',5],['alto','Alto del cuerpo',6.5]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'A',p2:'C',tapa:'B',det:'D',aletas:'H'},
+  ayuda:'La cajita «lunch» con techo a dos aguas y manija. Ideal para cumples y desayunos.',
+  pasos:m=>`Cortá el contorno y los huecos de la manija, marcá los dobleces, pegá la solapa y cerrá el fondo. Hundí los lados y juntá las dos manijas. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm de cuerpo.`,
+  variantes(m){return [[h=>maletin(h,m)]]}},
+piramide:{n:'Pirámide',ico:'<path d="M20 5l14 28H6z"/><path d="M20 5v28"/>',campos:[['w','Lado de la base',5],['alto','Alto',5.5]],slots:['p1','p2','aletas'],def:{p1:'A',p2:'C',aletas:'H'},
+  ayuda:'Cuatro triángulos que se cierran arriba con una cinta, sin pegamento.',
+  pasos:m=>`Cortá el contorno, perforá los cuatro agujeritos, marcá los dobleces, levantá los triángulos con las pestañas hacia adentro y atá las puntas con una cinta. Base ${cm(m.w)} cm, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>piramide(h,m)]]}},
+porcion:{n:'Porción de torta',ico:'<path d="M5 30l28-9v9z"/><path d="M5 30v-6l28-9v6"/>',campos:[['w','Largo de la porción',7],['alto','Alto',5],['n','Porciones de la torta',12]],slots:['p1','p2','tapa','aletas'],def:{p1:'C',p2:'A',tapa:'E',aletas:'H'},
+  ayuda:'Imprimí tantas como porciones tenga la torta (con 12 se arma la torta entera). El diámetro de la torta es el doble del largo.',
+  pasos:m=>`Cortá, marcá los dobleces, pegá la solapa de la punta y pegá el fondo sobre las dos pestañas. La tapa cierra metiendo sus dos aletas. Largo ${cm(m.w)} cm, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>porcion(h,m)]]}},
+bandeja:{n:'Bandeja',ico:'<path d="M5 16h30l-4 14H9z"/><path d="M9 30l2-10h18l2 10"/>',campos:[['w','Ancho',12],['p','Fondo',8],['alto','Alto',3]],slots:['p1','p2','aletas'],def:{p1:'A',p2:'C',aletas:'E'},
+  ayuda:'Abierta arriba: para budines, cookies o como base de un desayuno.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces, levantá las paredes y pegá las pestañas de las esquinas por dentro. Interior ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>bandejaP(h,m.w,m.p,m.alto,{c:'aletas',a:'p1',b:'p2'},5)]]}},
+petalos:{n:'Cierre de pétalos',ico:'<path d="M9 16h22v19H9z"/><path d="M9 16c2-8 9-8 11 0 2-8 9-8 11 0"/>',campos:[['w','Lado de la base',6],['alto','Alto',7]],slots:['p1','p2','tapa','aletas'],def:{p1:'A',p2:'C',tapa:'B',aletas:'H'},
+  ayuda:'Cuatro solapas curvas que se cierran una sobre otra, sin pegamento arriba.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces, pegá la solapa lateral y cerrá el fondo. Arriba doblá los cuatro pétalos uno sobre otro y trabá el último debajo del primero. Base ${cm(m.w)} x ${cm(m.w)}, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>petalos(h,m)]]}},
+faja:{n:'Faja',ico:'<path d="M4 15h32v10H4z"/><circle cx="20" cy="20" r="3.5"/>',campos:[['w','Contorno (vuelta completa)',22],['alto','Ancho de la faja',5]],slots:['p1','det'],def:{p1:'E',det:'B'},
+  ayuda:'Para envolver jabones, velas, frascos o servilletas. Medí la vuelta completa con un hilo; la solapa para pegar va aparte.',
+  pasos:m=>`Cortá el contorno, envolvé el producto y pegá la solapa. Contorno ${cm(m.w)} cm, ancho ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>faja(h,m)]]}},
+ventana:{n:'Caja con ventana',ico:'<path d="M8 16l12-6 12 6v14l-12 6-12-6z"/><path d="M8 16l12 6 12-6M20 22v14"/><circle cx="14" cy="26" r="3"/>',campos:[['w','Ancho',6.2],['p','Fondo',6.2],['alto','Alto',7.6],['vent','Forma de la ventana',['Redonda','Corazón','Rectangular']]],slots:['p1','p2','tapa','aletas'],def:{p1:'A',p2:'C',tapa:'B',aletas:'H'},
+  ayuda:'Como la caja con tapa, con una ventana para recortar en el frente. Por dentro podés pegar un acetato.',
+  pasos:m=>`Cortá el contorno y la ventana (podés pegar acetato por dentro), marcá los dobleces, pegá la solapa y cerrá con las lengüetas. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){const f=ws=>h=>cajaTira(h,m,ws);return [[f([0,1,2,3])],[f([0,1]),f([2,3])],[f([0]),f([1]),f([2]),f([3])]]}},
+etiquetas:{n:'Etiquetas redondas',ico:'<circle cx="13" cy="14" r="7"/><circle cx="28" cy="14" r="7"/><circle cx="13" cy="29" r="7"/><circle cx="28" cy="29" r="7"/>',campos:[['d','Diámetro',4],['cant','Cantidad',12]],slots:['p1','p2'],def:{p1:'A',p2:'C'},
+  ayuda:'Sirven como etiquetas para cerrar bolsitas, como stickers o como toppers pegados en un palillo. Cada una puede llevar un sticker distinto, tu logo o quedar en blanco.',
+  pasos:m=>`Recortá los círculos. Pegalos con pegamento, imprimilos en papel autoadhesivo o pegalos en un palillo como toppers. Diámetro ${cm(m.d)} cm.`,
+  variantes(m){return varios(cant(m,60),(h,i)=>etiqueta(h,m,i))}},
+rotulos:{n:'Rótulos',ico:'<rect x="5" y="9" width="30" height="9" rx="4.5"/><rect x="5" y="22" width="30" height="9" rx="4.5"/>',campos:[['w','Largo',7],['alto','Alto',3],['cant','Cantidad',8]],slots:['p1','p2'],def:{p1:'A',p2:'C'},
+  ayuda:'Etiquetas alargadas de puntas redondas, para frascos, cajas y bolsas. El texto va a lo largo: escribilo en el paso 4 y elegí «Texto» (con «Poner lo mismo en todos» lo repite en todas).',
+  pasos:m=>`Recortá los rótulos y pegalos con pegamento, o imprimilos en papel autoadhesivo. Miden ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){return varios(cant(m,40),(h,i)=>rotulo(h,m,i))}},
+tags:{n:'Tags',ico:'<path d="M13 6h14l5 6v22H8V12z"/><circle cx="20" cy="12" r="2"/>',campos:[['w','Ancho',4.5],['alto','Alto',8],['cant','Cantidad',6]],slots:['p1','p2'],def:{p1:'A',p2:'C'},
+  ayuda:'Etiquetas colgantes con agujerito para atar con hilo o cinta.',
+  pasos:m=>`Recortá los tags, perforá el círculo blanco y atalos con hilo o cinta. Miden ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){return varios(cant(m,30),(h,i)=>tag(h,m,i))}},
+banderin:{n:'Banderín',ico:'<path d="M4 9h32"/><path d="M7 9v12l4 5 4-5V9M18 9v12l4 5 4-5V9M29 9v12l3 4"/>',campos:[['w','Ancho de cada banderín',7],['alto','Alto',10],['txt','Texto (♥ para un corazón)','FELIZ CUMPLE']],slots:['p1','p2'],def:{p1:'A',p2:'C'},
+  ayuda:'Sale un banderín por letra. Los espacios no cuentan.',
+  pasos:m=>`Recortá cada banderín, doblá la solapa de arriba sobre un hilo o cinta y pegala. Cada uno mide ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){const ls=[...String(m.txt).toUpperCase().replace(/\s+/g,'')].slice(0,30);return varios(Math.max(1,ls.length),(h,i)=>banderin(h,m,i,ls[i]||'♥'))}},
+tarjeta:{n:'Tarjeta doblada',ico:'<path d="M6 10h14v22H6zM20 10l13 3v22l-13-3"/>',campos:[['w','Ancho (cerrada)',10],['alto','Alto',14]],slots:['p1','p2'],def:{p1:'A',p2:'C'},
+  ayuda:'Se dobla al medio; adentro queda en blanco para escribir la dedicatoria.',
+  pasos:m=>`Recortá y doblá por la línea punteada; adentro escribís tu dedicatoria. Cerrada mide ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>tarjeta(h,m)]]}},
+senalador:{n:'Señaladores',ico:'<path d="M9 5h9v30l-4.5-4L9 35zM22 5h9v30l-4.5-4-4.5 4z"/>',campos:[['w','Ancho',5],['alto','Alto',17],['cant','Cantidad',5]],slots:['p1','p2'],def:{p1:'A',p2:'E'},
+  ayuda:'Señaladores para libros, con agujerito para una cinta. Abajo queda una franja clara para escribir un nombre.',
+  pasos:m=>`Recortá los señaladores, perforá el círculo blanco y atales una cinta. Podés plastificarlos. Miden ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){return varios(cant(m,20),(h,i)=>senalador(h,m,i))}},
+agenda:{n:'Tapa de agenda',ico:'<path d="M9 5h23v30H9z"/><path d="M14 5v30M18 12h10v6H18z"/>',campos:[['w','Ancho',14.8],['alto','Alto',21],['txt','Título','Agenda 2027']],slots:['p1','p2'],def:{p1:'E',p2:'A'},
+  ayuda:'Tapa para agenda o cuaderno. Viene en A5 (14,8 x 21 cm); para otro tamaño cambiá las medidas. Va anillada o pegada sobre la tapa.',
+  pasos:m=>`Recortá la tapa por el borde. Anillala con tu agenda o pegala sobre la tapa de un cuaderno. Mide ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>agenda(h,m)]]}},
+lapicero:{n:'Porta lápices',ico:'<path d="M10 15h20v20H10z"/><path d="M14 15l2-10 2 10M22 15V6h4v9"/>',campos:[['w','Lado de la base',6.5],['alto','Alto',10]],slots:['p1','p2','det','aletas'],def:{p1:'A',p2:'C',det:'B',aletas:'H'},
+  ayuda:'Abierto arriba, con el borde doblado hacia adentro para que quede firme.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces, doblá la franja de arriba hacia adentro y pegala. Pegá la solapa lateral y cerrá el fondo. Base ${cm(m.w)} x ${cm(m.w)}, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>lapicero(h,m)]]}},
+sorbete:{n:'Porta sorbete',ico:'<circle cx="20" cy="21" r="11"/><path d="M27 3L14 38"/>',campos:[['d','Diámetro',5],['cant','Cantidad',12]],slots:['p1','p2'],def:{p1:'A',p2:'C'},
+  ayuda:'Círculos con dos cortecitos para pasar el sorbete. Cada uno puede llevar un sticker distinto.',
+  pasos:m=>`Recortá los círculos y abrí los dos cortecitos con un cúter; pasá el sorbete por los dos. Diámetro ${cm(m.d)} cm.`,
+  variantes(m){return varios(cant(m,60),(h,i)=>sorbete(h,m,i))}},
+cupcake:{n:'Portacupcake',ico:'<path d="M8 16l12-6 12 6v14l-12 6-12-6z"/><path d="M8 16l12 6 12-6"/><ellipse cx="20" cy="16" rx="5" ry="2.5"/>',campos:[['w','Ancho',8],['p','Fondo',8],['alto','Alto',8.5]],slots:['p1','p2','tapa','aletas'],def:{p1:'A',p2:'C',tapa:'B',aletas:'H'},
+  ayuda:'Caja con tapa y una base interior con agujero que sostiene el cupcake.',
+  pasos:m=>`Armá la caja (solapa lateral y lengüetas). La base interior: recortá el círculo, doblá las cuatro patas hacia abajo y apoyala adentro. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){const f=ws=>h=>cajaTira(h,m,ws),ins=h=>cupInserto(h,m);return [[f([0,1,2,3]),ins],[f([0,1]),f([2,3]),ins],[f([0]),f([1]),f([2]),f([3]),ins]]}},
+tubo:{n:'Tubo',ico:'<ellipse cx="20" cy="9" rx="10" ry="4"/><path d="M10 9v22c0 5 20 5 20 0V9"/>',campos:[['d','Diámetro',6],['alto','Alto',10]],slots:['p1','tapa','det','aletas'],def:{p1:'A',tapa:'E',det:'B',aletas:'H'},
+  ayuda:'Cilindro con base y tapa: para velas redondas, golosinas o lápices.',
+  pasos:m=>`Enrollá el cuerpo y pegá la solapa. Doblá los dientes de la base y pegalos por dentro. La tapa: pegá el aro en redondo y el disco con sus dientes adentro. Diámetro ${cm(m.d)} cm, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>tuboCuerpo(h,m,m.d,m.alto,'p1',true),h=>tuboDisco(h,m.d,'aletas',0),h=>tuboDisco(h,m.d+1.2,'tapa',11),h=>tuboCuerpo(h,m,m.d+1.2,15,'det',false)]]}},
+sobre:{n:'Sobre',ico:'<path d="M5 11h30v19H5z"/><path d="M5 11l15 11 15-11"/>',campos:[['w','Ancho',11],['alto','Alto',8]],slots:['p1','p2','tapa'],def:{p1:'E',p2:'C',tapa:'A'},
+  ayuda:'Para tarjetas, bijou, semillas o saquitos. El panel claro del frente es para escribir.',
+  pasos:m=>`Cortá el contorno y marcá los dobleces. Doblá los dos lados hacia atrás, pegá encima la solapa de abajo y cerrá con la de arriba. Mide ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>sobre(h,m)]]}},
+bolsa:{n:'Bolsita con fuelle',ico:'<path d="M10 8h20v27H10z"/><path d="M10 12h20M16 8v27M24 8v27"/>',campos:[['w','Ancho',7],['p','Fuelle',3.5],['alto','Alto',12]],slots:['p1','p2','tapa','aletas'],def:{p1:'E',p2:'C',tapa:'A',aletas:'H'},
+  ayuda:'Bolsita sin manija: se cierra doblando el borde de arriba y pegando una etiqueta.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces, pegá la solapa lateral y cerrá el fondo. Para cerrarla doblá la franja de arriba y pegá una etiqueta. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>bolsa(h,m)]]}},
+personaje:{n:'Cajita personaje',ico:'<path d="M9 20h22v15H9z"/><path d="M9 20c2-16 20-16 22 0"/><circle cx="20" cy="14" r="3.5"/>',campos:[['w','Ancho',7],['p','Fondo',5],['alto','Alto del cuerpo',6]],slots:['p1','p2','tapa','aletas'],def:{p1:'A',p2:'C',tapa:'E',aletas:'H'},
+  ayuda:'Dos caras (frente y dorso) que se inclinan y cierran en punta. En cada cara va un sticker, un texto o un logo.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces, pegá la solapa y cerrá el fondo. Hundí los dos triángulos de los lados y juntá las dos caras arriba con una cinta por los agujeritos. Cuerpo ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>personaje(h,m)]]}},
+explosion:{n:'Caja explosión',ico:'<path d="M15 15h10v10H15z"/><path d="M15 15l-3-9h16l-3 9M25 15l9-3v16l-9-3M25 25l3 9H12l3-9M15 25l-9 3V12l9 3"/>',campos:[['w','Lado de la base',6],['alto','Alto de las paredes',6]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'A',p2:'C',tapa:'E',det:'B',aletas:'H'},
+  ayuda:'Al sacar la tapa, las cuatro paredes se abren como una flor. Adentro podés pegar fotos o mensajes.',
+  pasos:m=>`Cortá la cruz y marcá los dobleces: las paredes no se pegan. Armá la tapa (pestañas por dentro) y calzala para que las sostenga. Base ${cm(m.w)} x ${cm(m.w)}, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>explosion(h,m),h=>bandejaP(h,m.w+2,m.w+2,25,{c:'tapa',a:'det',b:'det'},7)]]}},
+corazonc:{n:'Caja corazón',ico:'<path d="M20 34C6 24 5 12 13 9c4-1 6 2 7 4 1-2 3-5 7-4 8 3 7 15-7 25z"/>',campos:[['d','Ancho del corazón',7],['alto','Alto',3.5]],slots:['p1','tapa','det','aletas'],def:{p1:'A',tapa:'E',det:'B',aletas:'H'},
+  ayuda:'Base y tapa con forma de corazón, cada una con su franja. Lleva paciencia para pegar los dientes, pero queda divina para bombones y bijou.',
+  pasos:m=>`Doblá los dientes de cada corazón hacia arriba. Enrollá la franja alrededor siguiendo la forma y pegala sobre los dientes; cerrá con la solapa. La tapa (franja angosta) se arma igual. Ancho ${cm(m.d)} cm, alto ${cm(m.alto)} cm.`,
+  variantes(m){const a=cuore(m.d),b=cuore(m.d+1.5);return [[h=>corazonTapa(h,m.d,'aletas',0),h=>franja(h,a.L,m.alto,'p1',4),h=>corazonTapa(h,m.d+1.5,'tapa',9),h=>franja(h,b.L,15,'det',0)]]}},
+octogonal:{n:'Octogonal',ico:'<path d="M14 6h12l8 8v12l-8 8H14l-8-8V14z"/>',campos:[['d','Ancho interior (entre lados)',7],['alto','Alto',6]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'E',p2:'C',tapa:'A',det:'H',aletas:'H'},
+  ayuda:'Como la hexagonal pero de ocho lados. El ancho interior es el espacio real entre dos lados planos.',
+  pasos:m=>`Cortá, marcá los dobleces y pegá la solapa. Pegá el fondo sobre las aletas de abajo; la tapa cierra metiendo sus aletas. ${cm(m.d)} cm entre lados x ${cm(m.alto)} de alto.`,
+  variantes(m){const fo=h=>{const v=poligono(0,0,m.d*Math.tan(Math.PI/8),8);h.cara(v,'det');h.corte(v)};return [[h=>nTira(h,m,8,8,0,true),fo],[h=>nTira(h,m,8,4,0,true),h=>nTira(h,m,8,4,4,false),fo]]}},
+prisma:{n:'Prisma triangular',ico:'<path d="M5 28l8-14 20-4 2 14-22 6z"/><path d="M13 14l0 16M13 14l22 10"/>',campos:[['w','Lado del triángulo',5],['alto','Largo',14]],slots:['p1','p2','tapa','aletas'],def:{p1:'A',p2:'C',tapa:'B',aletas:'H'},
+  ayuda:'Caja larga de tres caras, tipo chocolate en barra. Sirve para lápices, golosinas o bijou.',
+  pasos:m=>`Cortá, marcá los dobleces y pegá la solapa lateral. Pegá el triángulo de un extremo con sus pestañas; el otro cierra metiendo sus dos aletas. Lado ${cm(m.w)} cm, largo ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>prisma(h,m)]]}},
+carterita:{n:'Carterita',ico:'<path d="M8 17h24v18H8z"/><path d="M8 17c4 8 20 8 24 0M13 17c0-12 14-12 14 0"/>',campos:[['w','Ancho',8],['p','Fuelle',3.5],['alto','Alto',7]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'A',p2:'C',tapa:'E',det:'B',aletas:'H'},
+  ayuda:'Bolsito con solapa redondeada y asa. El medallón de la solapa hace de broche.',
+  pasos:m=>`Cortá, marcá los dobleces, pegá la solapa lateral y cerrá el fondo. La tapa dobla dos veces: primero cubre la boca y después la parte curva baja sobre el frente (podés ponerle velcro o una cinta). Pegá el asa por dentro, de lado a lado. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>carterita(h,m),h=>asa(h,Math.min(260,m.w+2*m.alto+40),14)]]}},
+libro:{n:'Caja libro',ico:'<path d="M7 8h20l6 4v22H13l-6-4z"/><path d="M7 8l6 4h20M13 12v22"/>',campos:[['w','Ancho',9],['p','Alto del libro',12],['alto','Grosor',3]],slots:['p1','p2','det','aletas'],def:{p1:'A',p2:'C',det:'B',aletas:'H'},
+  ayuda:'Una bandeja adentro y una cubierta con lomo que la envuelve, como un libro.',
+  pasos:m=>`Armá la bandeja (pestañas por dentro). Marcá los dos dobleces del lomo en la cubierta y pegá la bandeja sobre el panel sin medallón. Interior ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>libroTapa(h,m),h=>bandejaP(h,m.w,m.p,m.alto,{c:'aletas',a:'det',b:'det'},0)]]}},
+canasta:{n:'Canasta con manija',ico:'<path d="M7 18h26l-3 16H10z"/><path d="M11 18c0-14 18-14 18 0"/>',campos:[['w','Ancho',7.5],['p','Fondo',5.5],['alto','Alto',5]],slots:['p1','p2','det','aletas'],def:{p1:'A',p2:'C',det:'B',aletas:'H'},
+  ayuda:'Abierta arriba, con borde doblado y un asa de lado a lado. Para huevitos de Pascua, golosinas o souvenirs.',
+  pasos:m=>`Cortá, marcá los dobleces, doblá la franja de arriba hacia adentro, pegá la solapa lateral y cerrá el fondo. Pegá el asa por dentro, de lado a lado. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>canasta(h,m),h=>asa(h,Math.min(260,m.w+2*m.alto+50),14)]]}},
+cofre:{n:'Cofre',ico:'<path d="M6 18h28v16H6z"/><path d="M6 18c0-12 28-12 28 0M18 18v5h4v-5"/>',campos:[['w','Ancho',8],['p','Fondo',5.5],['alto','Alto de la base',4.5]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'A',p2:'C',tapa:'E',det:'B',aletas:'H'},
+  ayuda:'Baúl con tapa curva. La tapa lleva dos tapitas laterales con dientes que le dan la forma.',
+  pasos:m=>`Base: doblá la franja de arriba hacia adentro, pegá la solapa y cerrá el fondo. Tapa: pegá los dientes de las dos tapitas a los bordes largos de la tapa, curvándola, y pegá la pestaña a la pared de atrás. Base ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>canasta(h,m),h=>cofreTapa(h,m),h=>cofreLado(h,m),h=>cofreLado(h,m)]]}},
+china:{n:'Caja comida china',ico:'<path d="M9 14h22l-3 20H12z"/><path d="M9 14l4-6h14l4 6M13 8c2-6 12-6 14 0"/>',campos:[['w','Ancho de la base',6],['p','Fondo de la base',5],['alto','Alto',5],['f','Cuánto se abre arriba',0.8]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'A',p2:'C',tapa:'B',det:'D',aletas:'H'},
+  ayuda:'Más ancha arriba que abajo, de una sola pieza y sin cortes en las esquinas. Lleva un asa de cinta o de papel.',
+  pasos:m=>`Cortá el contorno y marcá todos los dobleces. Levantá las cuatro paredes: los triángulos de las esquinas se doblan al medio hacia afuera y se pegan sobre los lados. Cerrá con las dos solapas grandes y pasá el asa por los agujeritos. Base ${cm(m.w)} x ${cm(m.p)}, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>china(h,m),h=>asa(h,Math.min(190,m.w+2*m.alto+60),12)]]}},
+estrella:{n:'Caja estrella',ico:'<path d="M20 4l4.5 10 11 1-8.5 7.5 3 11L20 28l-10 5.5 3-11L4.5 15l11-1z"/>',campos:[['d','Ancho de la estrella',7],['alto','Alto',3]],slots:['p1','tapa','det','aletas'],def:{p1:'A',tapa:'E',det:'B',aletas:'H'},
+  ayuda:'Base y tapa con forma de estrella de cinco puntas, cada una con su franja plegada en zigzag. Es de las más trabajosas de armar.',
+  pasos:m=>`Doblá los dientes de cada estrella hacia arriba. Plegá la franja en zigzag por las líneas, pegala sobre los dientes siguiendo las puntas y cerrá con la solapa. La tapa (franja angosta) se arma igual. Ancho ${cm(m.d)} cm, alto ${cm(m.alto)} cm.`,
+  variantes(m){const a=estrellaPts(m.d),b=estrellaPts(m.d+1.2);return [[h=>figura(h,a.q,'aletas',.28,false,5.5,0),h=>franja(h,a.L,m.alto,'p1',4,10),h=>figura(h,b.q,'tapa',.28,false,5.5,9,[0,0,m.d*.3]),h=>franja(h,b.L,15,'det',0,10)]]}},
+caramelo:{n:'Caramelo',ico:'<path d="M13 13h14v14H13z"/><path d="M13 16L5 11v18l8-5M27 16l8-5v18l-8-5"/>',campos:[['w','Lado',3.5],['alto','Largo del cuerpo',8]],slots:['p1','p2','tapa'],def:{p1:'A',p2:'C',tapa:'B'},
+  ayuda:'Un tubo cuadrado con las puntas como envoltorio de caramelo: se atan con una cinta.',
+  pasos:m=>`Cortá el contorno y los rombos, marcá los dobleces y pegá la solapa. Llenala y atá cada extremo con una cinta a la altura de los rombos. Lado ${cm(m.w)} cm, cuerpo ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>caramelo(h,m)]]}},
+lechera:{n:'Lechera',ico:'<path d="M10 16l10-9 10 9v19H10z"/><path d="M10 16h20M20 7v9"/>',campos:[['w','Lado de la base',6],['alto','Alto del cuerpo',9.2]],slots:['p1','p2','tapa','det','aletas'],def:{p1:'A',p2:'B',tapa:'C',det:'D',aletas:'H'},ayuda:'Base cuadrada y techito con tira para cinta.',
+  pasos:m=>`Cortá por la línea llena, marcá los dobleces, pegá la solapa, cerrá el fondo y juntá las dos tiras de arriba. Base ${cm(m.w)} x ${cm(m.w)}, cuerpo ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>lechera(h,m)]]}},
+bolsita:{n:'Bolsita con manija',ico:'<path d="M9 14h22v21H9z"/><path d="M15 14V9a5 5 0 0110 0v5"/>',campos:[['w','Ancho',7.2],['p','Fuelle',3.6],['alto','Alto',9.6]],slots:['p1','p2','tapa','aletas'],def:{p1:'E',p2:'C',tapa:'A',aletas:'H'},ayuda:'La manija suma 4 cm arriba del alto.',
+  pasos:m=>`Cortá el contorno y el hueco de la manija, marcá los dobleces, pegá la solapa y cerrá el fondo. Mide ${cm(m.w)} x ${cm(m.p)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>bolsita(h,m)]]}},
+almohada:{n:'Almohada',ico:'<path d="M8 9c8 4 16 4 24 0v22c-8-4-16-4-24 0z"/>',campos:[['w','Ancho',7.8],['alto','Largo',15]],slots:['p1','p2'],def:{p1:'G',p2:'F'},ayuda:'Cierra empujando las puntas curvas hacia adentro.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces curvos con una punta sin filo, pegá la solapa y cerrá las puntas. Mide ${cm(m.w)} x ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>almohada(h,m)]]}},
+pochoclera:{n:'Pochoclera',ico:'<path d="M9 8h22l-4 27H13z"/><path d="M16 8l1.5 27M24 8l-1.5 27"/>',campos:[['boca','Boca',6.4],['base','Base',4.6],['alto','Alto',9.5]],slots:['p1','p2','aletas'],def:{p1:'A',p2:'C',aletas:'H'},ayuda:'La boca tiene que ser más ancha que la base.',
+  pasos:m=>`Cortá el contorno, marcá los dobleces, pegá la solapa lateral y cerrá el fondo. Boca ${cm(m.boca)}, base ${cm(m.base)}, alto ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>pochoclera(h,m)]]}},
+cono:{n:'Cono',ico:'<path d="M7 9h26L20 36z"/><path d="M9.5 14h21"/>',campos:[['alto','Largo',16.8],['ap','Apertura (grados)',82]],slots:['p1','det'],def:{p1:'E',det:'B'},ayuda:'Más apertura = boca más ancha. Entre 60 y 100 queda bien.',
+  pasos:m=>`Cortá el contorno, enrollá en forma de cono y pegá la solapa por dentro. Largo ${cm(m.alto)} cm.`,
+  variantes(m){return [[h=>cono(h,m)]]}}};
+function pestV(h,x,ya,yb,sg,t){const d=Math.min(3,(yb-ya)*.15),pts=[[x,ya],[x+sg*t,ya+d],[x+sg*t,yb-d],[x,yb]];h.solapa(pts,false);h.pliegue([x,ya],[x,yb]);h.corte(pts,false)}
+function bandejaP(h,w,p,alt,S,med){const t=Math.min(12,alt*.8),x0=alt,y0=alt,x1=alt+w,y1=alt+p;
+  h.cara([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],S.c);h.cara([[x0,0],[x1,0],[x1,y0],[x0,y0]],S.a);h.cara([[x0,y1],[x1,y1],[x1,y1+alt],[x0,y1+alt]],S.a);h.cara([[0,y0],[x0,y0],[x0,y1],[0,y1]],S.b);h.cara([[x1,y0],[x1+alt,y0],[x1+alt,y1],[x1,y1]],S.b);
+  for(const [a,b] of [[[x0,y0],[x1,y0]],[[x0,y1],[x1,y1]],[[x0,y0],[x0,y1]],[[x1,y0],[x1,y1]]])h.pliegue(a,b);
+  pestV(h,x0,0,y0,-1,t);pestV(h,x1,0,y0,1,t);pestV(h,x0,y1,y1+alt,-1,t);pestV(h,x1,y1,y1+alt,1,t);
+  h.corte([[x0,0],[x1,0]],false);h.corte([[x0,y1+alt],[x1,y1+alt]],false);h.corte([[x0,y0],[0,y0],[0,y1],[x0,y1]],false);h.corte([[x1,y0],[x1+alt,y0],[x1+alt,y1],[x1,y1]],false);
+  if(med)h.medallon(x0+w/2,y0+p/2,Math.min(w,p)*.6,med)}
+function funda(h,m){const W=m.w+1.5,E=m.alto+1.5,L=m.p,tab=12,xs=[0,W,W+E,2*W+E,2*W+2*E];
+  for(let i=0;i<4;i++){h.cara([[xs[i],0],[xs[i+1],0],[xs[i+1],L],[xs[i],L]],i%2?'p2':'p1');if(i)h.pliegue([xs[i],0],[xs[i],L])}
+  h.medallon(W/2,L/2,Math.min(W,L)*.6,2);const xr=xs[4],sol=[[xr,2],[xr+tab,6],[xr+tab,L-6],[xr,L-2]];h.solapa(sol);h.pliegue([xr,0],[xr,L]);h.corte([[xr,0],...sol,[xr,L],[0,L],[0,0],[xr,0]],false)}
+function maletin(h,m){const {w,p,alto}=m,hm=24,g=p*.62,tab=13,yt=0,y1=hm,y2=y1+g,y3=y2+alto,xs=[0,w,w+p,2*w+p,2*w+2*p];
+  for(let i=0;i<4;i++){const xa=xs[i],xb=xs[i+1],fr=i%2===0,cx=(xa+xb)/2,fl=fr?p*.6:p*.5;
+    h.cara([[xa,yt],[xb,yt],[xb,y1],[xa,y1]],'det');h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],'tapa');h.cara([[xa,y2],[xb,y2],[xb,y3],[xa,y3]],fr?'p1':'p2');
+    const fo=[[xa+2,y3],[xa+4,y3+fl],[xb-4,y3+fl],[xb-2,y3]];h.cara(fo,'aletas');h.corte(fo,false);for(const yy of [y1,y2,y3])h.pliegue([xa,yy],[xb,yy]);if(i)h.pliegue([xa,yt],[xa,y3]);
+    if(fr){const mw=Math.min(17,w*.28);h.rrect(cx-mw,yt+7,cx+mw,yt+17,5,{fill:'#fff',stroke:OSC,lw:4});h.medallon(cx,y2+alto/2,Math.min(w*.7,alto*.62),4+i)}
+    else{h.pliegue([xa,y2],[cx,y1]);h.pliegue([xb,y2],[cx,y1]);h.pliegue([cx,yt],[cx,y1])}}
+  const xr=xs[4],sol=[[xr,y1+2],[xr+tab,y1+6],[xr+tab,y3-6],[xr,y3-2]];h.solapa(sol);h.pliegue([xr,y1],[xr,y3]);h.corte([[0,y3],[0,yt],[xr,yt],[xr,y1+2],sol[1],sol[2],[xr,y3-2],[xr,y3]],false)}
+function piramide(h,m){const b=m.w,s=Math.hypot(m.alto,b/2),q=[[s,s],[s+b,s],[s+b,s+b],[s,s+b]],ap=[[s+b/2,0],[2*s+b,s+b/2],[s+b/2,2*s+b],[0,s+b/2]];h.cara(q,'aletas');
+  for(let i=0;i<4;i++){const A=q[i],B=q[(i+1)%4],C=ap[i],mid=[(A[0]+B[0])/2,(A[1]+B[1])/2],cen=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];h.cara([A,B,C],i%2?'p2':'p1');h.pliegue(A,B);
+    const L=Math.hypot(C[0]-A[0],C[1]-A[1]),ux=(C[0]-A[0])/L,uy=(C[1]-A[1])/L;let nx=-uy,ny=ux;if((mid[0]-A[0])*nx+(mid[1]-A[1])*ny>0){nx=-nx;ny=-ny}
+    const p0=[A[0]+ux*L*.16,A[1]+uy*L*.16],p1=[A[0]+ux*L*.8,A[1]+uy*L*.8],pts=[p0,[p0[0]+ux*5+nx*7,p0[1]+uy*5+ny*7],[p1[0]-ux*5+nx*7,p1[1]-uy*5+ny*7],p1];h.solapa(pts,false);h.pliegue(p0,p1);h.corte([A,p0,pts[1],pts[2],p1,C,B],false);
+    const d=9/Math.hypot(mid[0]-C[0],mid[1]-C[1]);h.disco(C[0]+(mid[0]-C[0])*d,C[1]+(mid[1]-C[1])*d,1.6,{fill:'#fff',stroke:OSC,lw:3});
+    if(i%2===0)h.medallon(mid[0]+(C[0]-mid[0])*.36,mid[1]+(C[1]-mid[1])*.36,Math.min(b*.5,s*.34),6+i*4,i?180:0)}}
+function porcion(h,m){const L=m.w,alt=m.alto,n=Math.max(4,Math.round(m.n/10)),th=Math.PI/n,c=2*L*Math.sin(th),ht=L*Math.cos(th),tab=12,y1=ht,y2=y1+alt,xr=2*L+c;
+  h.cara([[0,y1],[L,y1],[L,y2],[0,y2]],'p1');h.cara([[L,y1],[L+c,y1],[L+c,y2],[L,y2]],'p2');h.cara([[L+c,y1],[xr,y1],[xr,y2],[L+c,y2]],'p1');h.pliegue([L,y1],[L,y2]);h.pliegue([L+c,y1],[L+c,y2]);
+  const T=[[L,y1],[L+c,y1],[L+c/2,y1-ht]],ct=[L+c/2,y1-ht/3];h.cara(T,'tapa');h.pliegue(T[0],T[1]);aleta(h,T[1],T[2],ct,9,'aletas');aleta(h,T[2],T[0],ct,9,'aletas');
+  const Bt=[[L,y2],[L+c,y2],[L+c/2,y2+ht]];h.cara(Bt,'aletas');h.pliegue(Bt[0],Bt[1]);h.corte([Bt[1],Bt[2],Bt[0]],false);
+  aleta(h,[0,y2],[L,y2],[L/2,y2-10],9);aleta(h,[L+c,y2],[xr,y2],[L+c+L/2,y2-10],9);h.corte([[0,y1],[L,y1]],false);h.corte([[L+c,y1],[xr,y1]],false);h.corte([[0,y1],[0,y2]],false);
+  const sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);
+  h.medallon(L+c/2,(y1+y2)/2,Math.min(c*.8,alt*.7),3);h.medallon(L+c/2,y1-ht*.3,c*.4,9);h.medallon(L/2,(y1+y2)/2,Math.min(L*.5,alt*.7),14)}
+function petalos(h,m){const w=m.w,alto=m.alto,yp=w*.62,y1=yp,y2=y1+alto,f=w/2,tab=13;
+  for(let i=0;i<4;i++){const x=i*w;h.cara([[x,y1],[x+w,y1],[x+w,y2],[x,y2]],i%2?'p2':'p1');const ar=arco([x,y1],[x+w,y1],-yp);h.cara(ar,'tapa');h.corte(ar,false);h.pliegue([x,y1],[x+w,y1]);
+    const fo=[[x+2,y2],[x+4,y2+f],[x+w-4,y2+f],[x+w-2,y2]];h.cara(fo,'aletas');h.corte(fo,false);h.pliegue([x,y2],[x+w,y2]);if(i)h.pliegue([x,y1],[x,y2]);if(i%2===0)h.medallon(x+w/2,(y1+y2)/2,Math.min(w*.75,alto*.6),5+i*3)}
+  const xr=4*w,sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false)}
+function faja(h,m){const L=m.w,a=m.alto,bw=Math.min(6,a*.12),tab=12;h.cara([[0,0],[L,0],[L,a],[0,a]],'p1');h.cara([[0,0],[L,0],[L,bw],[0,bw]],'det');h.cara([[0,a-bw],[L,a-bw],[L,a],[0,a]],'det');h.linea([[0,bw],[L,bw]],ORO,5);h.linea([[0,a-bw],[L,a-bw]],ORO,5);
+  const sol=[[L,0],[L+tab,2],[L+tab,a-2],[L,a]];h.solapa(sol);h.corte([[L,0],[0,0],[0,a],[L,a],sol[2],sol[1],[L,0]],false);h.medallon(L/2,a/2,a*.62,0)}
+function corazon(cx,cy,r,n=60){const o=[];for(let i=0;i<n;i++){const t=2*Math.PI*i/n;o.push([cx+r*16*Math.sin(t)**3/17,cy-r*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17-r*.12])}return o}
+function ventanaF(h,cx,cy,d,tipo){const o={fill:'#fff',stroke:OSC,lw:4};if(tipo===1)h.poly(corazon(cx,cy,d/2),o);else if(tipo===2)h.rrect(cx-d*.42,cy-d/2,cx+d*.42,cy+d/2,3,o);else h.disco(cx,cy,d/2,o)}
+const CREMA='rgb(255,252,246)',cant=(m,max)=>Math.max(1,Math.min(max,Math.round(m.cant/10)));
+function varios(n,fn){return [Array.from({length:n},(_,i)=>h=>fn(h,i))]}
+function etiqueta(h,m,i){const r=m.d/2,pts=[];for(let t=0;t<48;t++)pts.push([r+r*Math.cos(t*Math.PI/24),r+r*Math.sin(t*Math.PI/24)]);h.cara(pts,i%2?'p2':'p1');h.corte(pts);h.medallon(r,r,m.d*.8,i)}
+function tag(h,m,i){const w=m.w,a=m.alto,ch=w*.28,pts=[[ch,0],[w-ch,0],[w,ch],[w,a],[0,a],[0,ch]];h.cara(pts,i%2?'p2':'p1');h.rrect(3,ch+3,w-3,a-3,2.5,{fill:CREMA,stroke:ORO,lw:3});h.disco(w/2,ch*.7+1,1.8,{fill:'#fff',stroke:OSC,lw:3});h.medallon(w/2,ch+3+(a-ch-6)/2,Math.min(w*.62,(a-ch-6)*.8),i);h.corte(pts)}
+function rotulo(h,m,i){const w=m.w,a=m.alto,r=a/2,pts=[];for(let t=0;t<=16;t++)pts.push([w-r+r*Math.sin(t*Math.PI/16),r-r*Math.cos(t*Math.PI/16)]);for(let t=0;t<=16;t++)pts.push([r-r*Math.sin(t*Math.PI/16),r+r*Math.cos(t*Math.PI/16)]);h.cara(pts,i%2?'p2':'p1');h.rrect(2.2,2.2,w-2.2,a-2.2,r-2.2,{fill:CREMA,stroke:ORO,lw:3});h.etq(w/2,r,w-a*.75,a-5.5,i,[2.2,2.2,w-2.2,a-2.2,r-2.2]);h.corte(pts)}
+function banderin(h,m,i,letra){const w=m.w,a=m.alto,y0=10,T=`rgb(${ST.tema.tinta})`;h.solapa([[0,0],[w,0],[w,y0],[0,y0]],false);h.pliegue([0,y0],[w,y0]);const pts=[[0,y0],[w,y0],[w,y0+a*.55],[w/2,y0+a],[0,y0+a*.55]];h.cara(pts,i%2?'p2':'p1');h.disco(w/2,y0+a*.36,w*.31,{fill:CREMA,stroke:T,lw:5});h.disco(w/2,y0+a*.36,w*.31-1.3,{stroke:ORO,lw:2});if(letra==='♥')h.poly(corazon(w/2,y0+a*.36+.5,w*.2),{fill:T});else h.texto(letra,w/2,y0+a*.36+w*.02,w*.36,T);h.corte([[0,0],[w,0],...pts.slice(1),[0,0]],false)}
+function tarjeta(h,m){const w=m.w,a=m.alto;h.cara([[0,0],[w,0],[w,a],[0,a]],'p2');h.cara([[w,0],[2*w,0],[2*w,a],[w,a]],'p1');const q=Math.min(8,w*.09);h.rrect(w+q,q,2*w-q,a-q,3,{fill:CREMA,stroke:ORO,lw:3});h.medallon(1.5*w,a*.42,Math.min(w,a)*.5,0);h.pliegue([w,0],[w,a]);h.corte([[0,0],[2*w,0],[2*w,a],[0,a]])}
+function senalador(h,m,i){const w=m.w,a=m.alto,pts=[[0,0],[w,0],[w,a],[0,a]];h.cara(pts,i%2?'p2':'p1');h.rect(0,a*.8,w,a,{fill:CREMA});h.linea([[0,a*.8],[w,a*.8]],ORO,5);h.disco(w/2,5,1.8,{fill:'#fff',stroke:OSC,lw:3});h.medallon(w/2,a*.34,Math.min(w*.78,a*.3),i);h.corte(pts)}
+function agenda(h,m){const w=m.w,a=m.alto,lomo=w*.16,T=`rgb(${ST.tema.tinta})`;h.cara([[0,0],[w,0],[w,a],[0,a]],'p1');h.cara([[0,0],[lomo,0],[lomo,a],[0,a]],'p2');h.linea([[lomo,0],[lomo,a]],ORO,5);
+  const cx=lomo+(w-lomo)/2,pw=(w-lomo)*.8,ph=a*.2,py=a*.3;h.rrect(cx-pw/2,py-ph/2,cx+pw/2,py+ph/2,4,{fill:CREMA,stroke:T,lw:5});h.rrect(cx-pw/2+1.6,py-ph/2+1.6,cx+pw/2-1.6,py+ph/2-1.6,3,{stroke:ORO,lw:2});
+  const t=String(m.txt||'').trim();if(t)h.texto(t,cx,py,Math.min(ph*.42,pw*1.55/Math.max(4,t.length)),T);h.medallon(cx,a*.66,Math.min(w-lomo,a)*.42,0);h.corte([[0,0],[w,0],[w,a],[0,a]])}
+function lapicero(h,m){const w=m.w,alto=m.alto,band=12,y1=band,y2=y1+alto,f=w/2,tab=13;
+  for(let i=0;i<4;i++){const x=i*w;h.cara([[x,0],[x+w,0],[x+w,y1],[x,y1]],'det');h.cara([[x,y1],[x+w,y1],[x+w,y2],[x,y2]],i%2?'p2':'p1');h.pliegue([x,y1],[x+w,y1]);h.pliegue([x,y2],[x+w,y2]);if(i){h.pliegue([x,y1],[x,y2]);h.corte([[x,0],[x,y1]],false)}
+    const fo=[[x+2,y2],[x+4,y2+f],[x+w-4,y2+f],[x+w-2,y2]];h.cara(fo,'aletas');h.corte(fo,false);if(i%2===0)h.medallon(x+w/2,(y1+y2)/2,Math.min(w*.75,alto*.6),5+i*3)}
+  const xr=4*w,sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y2],sol[3],sol[2],sol[1],sol[0],[xr,0],[0,0],[0,y2]],false)}
+function sorbete(h,m,i){const d=m.d,r=d/2,pts=[];for(let t=0;t<48;t++)pts.push([r+r*Math.cos(t*Math.PI/24),r+r*Math.sin(t*Math.PI/24)]);h.cara(pts,i%2?'p2':'p1');h.corte(pts);h.medallon(r,r,d*.58,i);for(const y of [d*.12,d*.88])h.corte([[r-4.5,y],[r+4.5,y]],false)}
+function cupInserto(h,m){const W=m.w-2,P=m.p-2,hi=25,x0=hi,y0=hi,x1=hi+W,y1=hi+P;h.cara([[x0,0],[x1,0],[x1,y1+hi],[x0,y1+hi]],'aletas');h.cara([[0,y0],[x1+hi,y0],[x1+hi,y1],[0,y1]],'aletas');
+  for(const [a,b] of [[[x0,y0],[x1,y0]],[[x0,y1],[x1,y1]],[[x0,y0],[x0,y1]],[[x1,y0],[x1,y1]]])h.pliegue(a,b);h.corte([[x0,y0],[x0,0],[x1,0],[x1,y0],[x1+hi,y0],[x1+hi,y1],[x1,y1],[x1,y1+hi],[x0,y1+hi],[x0,y1],[0,y1],[0,y0]]);h.disco((x0+x1)/2,(y0+y1)/2,Math.min(W,P)*.31,{fill:'#fff',stroke:OSC,lw:4})}
+function tuboCuerpo(h,m,d,alto,slot,med){const L=Math.PI*d,tab=12;h.cara([[0,0],[L,0],[L,alto],[0,alto]],slot);const sol=[[L,0],[L+tab,2],[L+tab,alto-2],[L,alto]];h.solapa(sol,alto>30);h.corte([[L,0],[0,0],[0,alto],[L,alto],sol[2],sol[1],[L,0]],false);if(med)h.medallon(L/4,alto/2,Math.min(d*.7,alto*.6),4)}
+function tuboDisco(h,d,slot,med){const r=d/2,c=r+9,n=16,P=(R,a)=>[c+R*Math.cos(a),c+R*Math.sin(a)],pts=[];for(let t=0;t<48;t++)pts.push(P(r,t*Math.PI/24));h.cara(pts,slot);
+  for(let i=0;i<n;i++){const a0=2*Math.PI*i/n,a1=2*Math.PI*(i+1)/n,q=(a1-a0)*.2,t=[P(r,a0),P(r+8,a0+q),P(r+8,a1-q),P(r,a1)];h.solapa(t,false);h.pliegue(t[0],t[3]);h.corte(t,false)}if(med)h.medallon(c,c,d*.7,med)}
+function sobre(h,m){const w=m.w,a=m.alto,sf=w*.4,tf=a*.55,bf=a*.62;h.cara([[sf,tf],[sf+w,tf],[sf+w,tf+a],[sf,tf+a]],'p1');
+  const iz=[[sf,tf],[0,tf+a*.12],[0,tf+a*.88],[sf,tf+a]],de=[[sf+w,tf],[2*sf+w,tf+a*.12],[2*sf+w,tf+a*.88],[sf+w,tf+a]],ab=[[sf,tf+a],[sf+w*.2,tf+a+bf],[sf+w*.8,tf+a+bf],[sf+w,tf+a]],ar=[[sf,tf],[sf+w/2-7,2],[sf+w/2+7,2],[sf+w,tf]];
+  h.cara(iz,'p2');h.cara(de,'p2');h.cara(ab,'p2');h.cara(ar,'tapa');for(const q of [iz,de,ab,ar]){h.corte(q,false);h.pliegue(q[0],q[3])}
+  h.rrect(sf+w*.14,tf+a*.24,sf+w*.86,tf+a*.76,3,{fill:CREMA,stroke:ORO,lw:3});h.medallon(sf+w/2,tf+a/2,a*.4,0)}
+function bolsa(h,m){const a=m.w,p=m.p,cu=m.alto,band=12,tab=13,y1=band,y2=y1+cu,xs=[0,a,a+p,2*a+p,2*a+2*p];
+  for(let i=0;i<4;i++){const xa=xs[i],xb=xs[i+1],fr=i%2===0,fl=fr?p:p-6;h.cara([[xa,0],[xb,0],[xb,y1],[xa,y1]],'tapa');h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],fr?'p1':'p2');h.cara([[xa+2,y2],[xb-2,y2],[xb-4,y2+fl],[xa+4,y2+fl]],'aletas');h.corte([[xa+2,y2],[xa+4,y2+fl],[xb-4,y2+fl],[xb-2,y2]],false);h.pliegue([xa,y1],[xb,y1]);h.pliegue([xa,y2],[xb,y2]);if(i)h.pliegue([xa,0],[xa,y2]);
+    if(fr)h.medallon((xa+xb)/2,y1+cu/2,Math.min(a*.7,cu*.52),4+i);else h.pliegue([(xa+xb)/2,0],[(xa+xb)/2,y2])}
+  const xr=xs[4],sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y2],sol[3],sol[2],sol[1],sol[0],[xr,0],[0,0],[0,y2]],false)}
+function personaje(h,m){const {w,p,alto}=m,hc=w*.8,y1=hc,y2=y1+alto,tab=13,xs=[0,w,w+p,2*w+p,2*w+2*p];
+  for(let i=0;i<4;i++){const xa=xs[i],xb=xs[i+1],fr=i%2===0,cx=(xa+xb)/2,fl=fr?p*.6:p*.5;h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],fr?'p1':'p2');const fo=[[xa+2,y2],[xa+4,y2+fl],[xb-4,y2+fl],[xb-2,y2]];h.cara(fo,'aletas');h.corte(fo,false);h.pliegue([xa,y2],[xb,y2]);h.pliegue([xa,y1],[xb,y1]);if(i)h.pliegue([xa,y1],[xa,y2]);
+    if(fr){const ar=arco([xa,y1],[xb,y1],-hc);h.cara(ar,'tapa');h.corte(ar,false);h.medallon(cx,y1-hc*.42,w*.52,2+i*3);h.disco(cx,y1-hc+5,1.6,{fill:'#fff',stroke:OSC,lw:3})}
+    else{const tr=[[xa,y1],[cx,y1-p*.5],[xb,y1]];h.cara(tr,'p2');h.corte(tr,false);h.pliegue([cx,y1],[cx,y1-p*.5])}}
+  const xr=xs[4],sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false)}
+function explosion(h,m){const w=m.w,al=m.alto,x0=al,y0=al,x1=al+w,y1=al+w,md=Math.min(w,al)*.62;h.cara([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],'aletas');
+  h.cara([[x0,0],[x1,0],[x1,y0],[x0,y0]],'p1');h.cara([[x0,y1],[x1,y1],[x1,y1+al],[x0,y1+al]],'p1');h.cara([[0,y0],[x0,y0],[x0,y1],[0,y1]],'p2');h.cara([[x1,y0],[x1+al,y0],[x1+al,y1],[x1,y1]],'p2');
+  for(const [a,b] of [[[x0,y0],[x1,y0]],[[x0,y1],[x1,y1]],[[x0,y0],[x0,y1]],[[x1,y0],[x1,y1]]])h.pliegue(a,b);h.corte([[x0,y0],[x0,0],[x1,0],[x1,y0],[x1+al,y0],[x1+al,y1],[x1,y1],[x1,y1+al],[x0,y1+al],[x0,y1],[0,y1],[0,y0]]);
+  h.medallon((x0+x1)/2,(y0+y1)/2,w*.62,0);h.medallon((x0+x1)/2,al/2,md,3,180);h.medallon((x0+x1)/2,y1+al/2,md,6);h.medallon(al/2,(y0+y1)/2,md,9,90);h.medallon(x1+al/2,(y0+y1)/2,md,12,-90)}
+function prisma(h,m){const w=m.w,L=m.alto,ht=w*R3/2,tab=12,y1=ht,y2=y1+L;
+  for(let i=0;i<3;i++){h.cara([[i*w,y1],[i*w+w,y1],[i*w+w,y2],[i*w,y2]],i===1?'p2':'p1');if(i)h.pliegue([i*w,y1],[i*w,y2]);h.medallon(i*w+w/2,(y1+y2)/2,Math.min(w*.72,L*.5),3+i*4)}
+  const T=[[w,y1],[2*w,y1],[1.5*w,y1-ht]],ct=[1.5*w,y1-ht/3];h.cara(T,'tapa');h.pliegue(T[0],T[1]);aleta(h,T[1],T[2],ct,9,'aletas');aleta(h,T[2],T[0],ct,9,'aletas');
+  const B=[[w,y2],[2*w,y2],[1.5*w,y2+ht]],cb=[1.5*w,y2+ht/3];h.cara(B,'aletas');h.pliegue(B[0],B[1]);aleta(h,B[1],B[2],cb,9);aleta(h,B[2],B[0],cb,9);
+  for(const i of [0,2]){h.corte([[i*w,y1],[i*w+w,y1]],false);h.corte([[i*w,y2],[i*w+w,y2]],false)}h.corte([[0,y1],[0,y2]],false);
+  const xr=3*w,sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false)}
+function poligono(x,y,a,N){const v=[[x,y],[x+a,y]];for(let k=1;k<N-1;k++){const t=-2*Math.PI*k/N,p=v[v.length-1];v.push([p[0]+a*Math.cos(t),p[1]+a*Math.sin(t)])}return v}
+function nTira(h,m,N,n,i0,conTapa){const d=m.d,a=d*Math.tan(Math.PI/N),alto=m.alto,tab=12,lg=10,y1=conTapa?lg+d:0,y2=y1+alto;
+  for(let i=0;i<n;i++){const x=i*a,k=i0+i;h.cara([[x,y1],[x+a,y1],[x+a,y2],[x,y2]],k%2?'p2':'p1');if(i)h.pliegue([x,y1],[x,y2]);if(k%2===0)h.medallon(x+a/2,(y1+y2)/2,Math.min(a*.8,alto*.6),3+k*4)}
+  const xr=n*a,sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false);
+  for(let i=0;i<n;i++)aleta(h,[i*a,y2],[i*a+a,y2],[i*a+a/2,y2-20],9);
+  let tp=-1;if(conTapa){tp=n===N?N-2:1;const v=poligono(tp*a,y1,a,N),cen=[tp*a+a/2,y1-d/2];h.cara(v,'tapa');h.pliegue(v[0],v[1]);h.corte([v[1],v[2]],false);h.corte([v[N-1],v[0]],false);for(let k=2;k<N-1;k++)aleta(h,v[k],v[k+1],cen,lg,'aletas');h.medallon(cen[0],cen[1],d*.55,11)}
+  for(let i=0;i<n;i++)if(i!==tp)h.corte([[i*a,y1],[i*a+a,y1]],false)}
+function franja(h,L,alto,slot,med,seg){const tab=12;h.cara([[0,0],[L,0],[L,alto],[0,alto]],slot);const sol=[[L,0],[L+tab,2],[L+tab,alto-2],[L,alto]];h.solapa(sol,alto>30);h.corte([[L,0],[0,0],[0,alto],[L,alto],sol[2],sol[1],[L,0]],false);for(let i=1;i<(seg||0);i++)h.pliegue([i*L/seg,0],[i*L/seg,alto]);if(seg)h.pliegue([L,0],[L,alto]);if(med)h.medallon(seg?L/seg*1.5:L/4,alto/2,alto*.6,med)}
+function figura(h,q,slot,ins,salta,dep,med,mc){const n=q.length;let ar=0;for(let j=0;j<n;j++){const A=q[j],B=q[(j+1)%n];ar+=A[0]*B[1]-B[0]*A[1]}const sg=ar>0?1:-1;h.cara(q,slot);
+  const reflex=j=>{const A=q[(j+n-1)%n],B=q[(j+n)%n],C=q[(j+1)%n];return ((B[0]-A[0])*(C[1]-B[1])-(B[1]-A[1])*(C[0]-B[0]))*sg<0};
+  for(let j=0;j<n;j++){const A=q[j],B=q[(j+1)%n],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,nx=uy*sg,ny=-ux*sg;
+    if(salta&&(reflex(j)||reflex(j+1)||reflex(j-1)||reflex(j+2))){h.corte([A,B],false);continue}
+    const t=[A,[A[0]+ux*L*ins+nx*dep,A[1]+uy*L*ins+ny*dep],[B[0]-ux*L*ins+nx*dep,B[1]-uy*L*ins+ny*dep],B];h.solapa(t,false);h.pliegue(A,B);h.corte(t,false)}
+  if(med)h.medallon(mc[0],mc[1],mc[2],med)}
+function cuore(d){const p=corazon(0,0,d/2*17/16),q=[];for(let j=0;j<30;j++)q.push(p[2*j]);let L=0;for(let j=0;j<30;j++){const A=q[j],B=q[(j+1)%30];L+=Math.hypot(B[0]-A[0],B[1]-A[1])}return {q,L}}
+function corazonTapa(h,d,slot,med){figura(h,cuore(d).q,slot,.2,true,7,med,[0,-d*.04,d*.46])}
+function estrellaPts(d){const R=d/2,r=R*.52,q=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,ra=k%2?r:R;q.push([ra*Math.cos(a),ra*Math.sin(a)])}return {q,L:10*Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])}}
+function caramelo(h,m){const a=m.w,L=m.alto,e=a,tab=12,y1=e,y2=e+L,y3=2*e+L,X=4*a;
+  for(let i=0;i<4;i++){const x=i*a;h.cara([[x,0],[x+a,0],[x+a,y1],[x,y1]],'tapa');h.cara([[x,y1],[x+a,y1],[x+a,y2],[x,y2]],i%2?'p2':'p1');h.cara([[x,y2],[x+a,y2],[x+a,y3],[x,y3]],'tapa');if(i)h.pliegue([x,0],[x,y3]);if(i%2===0)h.medallon(x+a/2,(y1+y2)/2,Math.min(a*.82,L*.5),2+i*3)}
+  h.linea([[0,y1],[X,y1]],ORO,5);h.linea([[0,y2],[X,y2]],ORO,5);const hw=a*.34,hh=e*.3,o={fill:'#fff',stroke:OSC,lw:3};
+  for(const yN of [e*.5,y2+e*.5]){h.poly([[0,yN-hh],[hw,yN],[0,yN+hh]],o);h.poly([[X,yN-hh],[X-hw,yN],[X,yN+hh]],o);for(let i=1;i<4;i++)h.poly([[i*a,yN-hh],[i*a+hw,yN],[i*a,yN+hh],[i*a-hw,yN]],o)}
+  const sol=[[X,y1+2],[X+tab,y1+6],[X+tab,y2-6],[X,y2-2]];h.solapa(sol);h.pliegue([X,y1],[X,y2]);h.corte([[0,0],[X,0],[X,y1+2],sol[1],sol[2],[X,y2-2],[X,y3],[0,y3],[0,0]],false)}
+function cofreTapa(h,m){const c=m.p+1.5,hl=m.p*.35,Rr=(c*c/4+hl*hl)/(2*hl),arc=2*Rr*Math.asin(c/2/Rr),W=m.w+1.5,y0=10,y1=y0+arc;
+  h.solapa([[0,y0],[4,0],[W-4,0],[W,y0]],W>40);h.cara([[0,y0],[W,y0],[W,y1],[0,y1]],'tapa');h.cara([[0,y1],[W,y1],[W-2,y1+8],[2,y1+8]],'det');h.pliegue([0,y0],[W,y0]);h.pliegue([0,y1],[W,y1]);h.medallon(W/2,y0+arc/2,Math.min(W,arc)*.5,7);h.corte([[0,y0],[4,0],[W-4,0],[W,y0],[W,y1],[W-2,y1+8],[2,y1+8],[0,y1]])}
+function cofreLado(h,m){const c=m.p+1.5,hl=m.p*.35,Rr=(c*c/4+hl*hl)/(2*hl),th=Math.asin(c/2/Rr),n=10,pts=[];for(let k=0;k<=n;k++){const a=-th+2*th*k/n;pts.push([Rr*Math.sin(a),-(Rr*Math.cos(a)-Rr*Math.cos(th))])}h.cara(pts,'p2');const cy=Rr*Math.cos(th);
+  for(let j=0;j<n;j++){const A=pts[j],B=pts[j+1],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2+cy-0,nl=Math.hypot(mx,(A[1]+B[1])/2-cy),nx=mx/nl,ny=((A[1]+B[1])/2-cy)/nl,L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,t=[A,[A[0]+ux*L*.15+nx*6,A[1]+uy*L*.15+ny*6],[B[0]-ux*L*.15+nx*6,B[1]-uy*L*.15+ny*6],B];h.solapa(t,false);h.pliegue(A,B);h.corte(t,false)}
+  h.corte([pts[n],pts[0]],false)}
+function china(h,m){const w=m.w,p=m.p,al=m.alto,f=m.f,sl=Math.hypot(al,f),W2=w/2,P2=p/2,fdN=(P2+f)*.98,fdE=15;
+  const W=[[[-W2,-P2],[W2,-P2],[W2+f,-P2-sl],[-W2-f,-P2-sl]],[[W2,-P2],[W2,P2],[W2+sl,P2+f],[W2+sl,-P2-f]],[[W2,P2],[-W2,P2],[-W2-f,P2+sl],[W2+f,P2+sl]],[[-W2,P2],[-W2,-P2],[-W2-sl,-P2-f],[-W2-sl,P2+f]]];
+  h.cara([[-W2,-P2],[W2,-P2],[W2,P2],[-W2,P2]],'aletas');W.forEach((q,i)=>{h.cara(q,i%2?'p2':'p1');h.pliegue(q[0],q[1]);h.pliegue(q[2],q[3])});
+  for(let i=0;i<4;i++){const a=W[i],b=W[(i+1)%4],C=a[1],A=i%2===0?a[2]:a[2],B=b[3],M=[(A[0]+B[0])/2,(A[1]+B[1])/2];h.cara([C,A,B],'det');h.pliegue(C,A);h.pliegue(C,B);h.pliegue(C,M);h.corte([A,B],false)}
+  W.forEach((q,i)=>{const T0=q[2],T1=q[3],L=Math.hypot(T1[0]-T0[0],T1[1]-T0[1]),ux=(T1[0]-T0[0])/L,uy=(T1[1]-T0[1])/L,mx=(T0[0]+T1[0])/2,my=(T0[1]+T1[1])/2,nl=Math.hypot(i%2?mx:0,i%2?0:my),nx=i%2?mx/nl:0,ny=i%2?0:my/nl,d=i%2?fdE:fdN,ins=i%2?6:3,fl=[T0,[T0[0]+ux*ins+nx*d,T0[1]+uy*ins+ny*d],[T1[0]-ux*ins+nx*d,T1[1]-uy*ins+ny*d],T1];h.cara(fl,'tapa');h.corte(fl,false);
+    if(i%2)h.disco(mx-nx*8,my-ny*8,1.8,{fill:'#fff',stroke:OSC,lw:3});else h.medallon(0,(q[0][1]+q[2][1])/2,Math.min(w*.7,sl*.62),3+i*2,i?0:180)})}
+function carterita(h,m){const a=m.w,p=m.p,cu=m.alto,fh=cu*.45,tab=13,y1=fh+p,y2=y1+cu,xs=[0,a,a+p,2*a+p,2*a+2*p];
+  for(let i=0;i<4;i++){const xa=xs[i],xb=xs[i+1],fr=i%2===0,fl=fr?p*.72:p*.6,cx=(xa+xb)/2;h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],fr?'p1':'p2');h.cara([[xa+2,y2],[xb-2,y2],[xb-4,y2+fl],[xa+4,y2+fl]],'aletas');h.corte([[xa+2,y2],[xa+4,y2+fl],[xb-4,y2+fl],[xb-2,y2]],false);h.pliegue([xa,y2],[xb,y2]);if(i)h.pliegue([xa,y1],[xa,y2]);
+    if(i===2){const yt=y1-p,ar=arco([xa,yt],[xb,yt],-fh);h.cara([[xa,yt],[xb,yt],[xb,y1],[xa,y1]],'tapa');h.cara(ar,'tapa');h.corte([[xa,y1],[xa,yt]],false);h.corte(ar,false);h.corte([[xb,yt],[xb,y1]],false);h.pliegue([xa,y1],[xb,y1]);h.pliegue([xa,yt],[xb,yt]);h.medallon(cx,yt-fh*.42,Math.min(a*.34,fh*.5),9)}else h.corte([[xa,y1],[xb,y1]],false);
+    if(i===0)h.medallon(cx,y1+cu*.6,Math.min(a*.6,cu*.5),4);if(!fr)h.pliegue([cx,y1],[cx,y2])}
+  const xr=xs[4],sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false)}
+function asa(h,L,an){h.cara([[0,0],[L,0],[L,an],[0,an]],'det');h.linea([[0,2],[L,2]],ORO,4);h.linea([[0,an-2],[L,an-2]],ORO,4);h.corte([[0,0],[L,0],[L,an],[0,an]])}
+function libroTapa(h,m){const W=m.w+2,E=m.alto+1.5,H=m.p+4,xs=[0,W,W+E,2*W+E];h.cara([[0,0],[W,0],[W,H],[0,H]],'p1');h.cara([[W,0],[W+E,0],[W+E,H],[W,H]],'p2');h.cara([[W+E,0],[xs[3],0],[xs[3],H],[W+E,H]],'p1');
+  for(const x of [W,W+E]){h.pliegue([x,0],[x,H]);h.linea([[x,0],[x,H]],ORO,3)}const cx=W+E+W/2;h.rrect(cx-W*.36,H*.16,cx+W*.36,H*.84,3,{stroke:ORO,lw:4});h.medallon(cx,H*.42,Math.min(W*.56,H*.4),0);h.corte([[0,0],[xs[3],0],[xs[3],H],[0,H]])}
+function canasta(h,m){const {w,p,alto}=m,band=12,y1=band,y2=y1+alto,tab=13,xs=[0,w,w+p,2*w+p,2*w+2*p];
+  for(let i=0;i<4;i++){const xa=xs[i],xb=xs[i+1],fr=i%2===0,fl=fr?p*.6:p*.5;h.cara([[xa,0],[xb,0],[xb,y1],[xa,y1]],'det');h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],fr?'p1':'p2');h.pliegue([xa,y1],[xb,y1]);h.pliegue([xa,y2],[xb,y2]);if(i){h.pliegue([xa,y1],[xa,y2]);h.corte([[xa,0],[xa,y1]],false)}
+    const fo=[[xa+2,y2],[xa+4,y2+fl],[xb-4,y2+fl],[xb-2,y2]];h.cara(fo,'aletas');h.corte(fo,false);if(fr)h.medallon((xa+xb)/2,(y1+y2)/2,Math.min(w*.7,alto*.62),5+i*3)}
+  const xr=xs[4],sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y2],sol[3],sol[2],sol[1],sol[0],[xr,0],[0,0],[0,y2]],false)}
+function cajaTira(h,m,ws){const {w,p,alto}=m,lg=14,tab=13,y1=lg+p,y2=y1+alto,an=i=>i%2?p:w;let x=0;const xs={};for(const i of ws){xs[i]=x;x+=an(i)}const xr=x,pri=ws[0];
+  for(const i of ws){const xa=xs[i],xb=xa+an(i);h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],i%2?'p2':'p1');if(i!==pri)h.pliegue([xa,y1],[xa,y2]);h.pliegue([xa,y1],[xb,y1]);h.pliegue([xa,y2],[xb,y2]);
+    if(i%2===0){if(i===0&&m.vent!=null)ventanaF(h,(xa+xb)/2,(y1+y2)/2,Math.min(w,alto)*.66,m.vent);else h.medallon((xa+xb)/2,(y1+y2)/2,Math.min(w,alto)*.79,18+i)}
+    else for(const sg of [-1,1]){const ya=sg<0?y1:y2,yb=ya+sg*Math.min(24,w*.45),pts=[[xa+1,ya],[xa+5,yb],[xb-5,yb],[xb-1,ya]];h.cara(pts,'aletas');h.corte(pts,false)}}
+  const tapa=(i,sg)=>{const xa=xs[i],xb=xa+w,ya=sg<0?y1:y2,yb=ya+sg*p,yc=yb+sg*lg;h.cara([[xa,ya],[xb,ya],[xb,yb],[xa,yb]],'tapa');const le=[[xa,yb],[xa+5,yc],[xb-5,yc],[xb,yb]];h.solapa(le,false);h.corte([[xa,ya],...le,[xb,ya]],false);h.pliegue([xa,yb],[xb,yb])};
+  if(0 in xs){tapa(0,-1);h.corte([[xs[0],y2],[xs[0]+w,y2]],false)}if(2 in xs){tapa(2,1);h.corte([[xs[2],y1],[xs[2]+w,y1]],false)}
+  const sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false)}
+function hexTira(h,m,n,i0,conTapa){const a=m.d/R3,s=m.d/2,alto=m.alto,tab=12,lg=10,y1=conTapa?lg+2*s:0,y2=y1+alto;
+  for(let i=0;i<n;i++){const x=i*a,k=i0+i;h.cara([[x,y1],[x+a,y1],[x+a,y2],[x,y2]],k%2?'p2':'p1');if(i)h.pliegue([x,y1],[x,y2]);if(k%2===0)h.medallon(x+a/2,(y1+y2)/2,Math.min(a*.8,alto*.6),3+k*4)}
+  const xr=n*a,sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false);
+  for(let i=0;i<n;i++)aleta(h,[i*a,y2],[i*a+a,y2],[i*a+a/2,y2-20],9);
+  let tp=-1;if(conTapa){tp=n===6?4:1;const x=tp*a,ht=[[x,y1],[x+a,y1],[x+1.5*a,y1-s],[x+a,y1-2*s],[x,y1-2*s],[x-a/2,y1-s]],cen=[x+a/2,y1-s];h.cara(ht,'tapa');h.pliegue(ht[0],ht[1]);h.corte([ht[1],ht[2]],false);h.corte([ht[5],ht[0]],false);for(const [p,q] of [[ht[2],ht[3]],[ht[3],ht[4]],[ht[4],ht[5]]])aleta(h,p,q,cen,lg,'aletas');h.medallon(cen[0],cen[1],a,11)}
+  for(let i=0;i<n;i++)if(i!==tp)h.corte([[i*a,y1],[i*a+a,y1]],false)}
+function casaCuerpo(h,m){const {w,p,alto,gh}=m,tab=12,lg=9,y1=gh,y2=y1+alto,xs=[0,w,w+p,2*w+p,2*w+2*p],T=`rgb(${ST.tema.tinta})`,CR='rgb(250,244,230)',LUZ='rgb(255,230,150)';
+  const ventana=(cx,cy,an,al)=>{h.rect(cx-an/2-1.5,cy+al/2,cx+an/2+1.5,cy+al/2+2,{fill:CR,stroke:OSC,lw:3});h.rect(cx-an/2,cy-al/2,cx+an/2,cy+al/2,{fill:CR,stroke:OSC,lw:4});const q=Math.min(1.6,an*.12);h.rect(cx-an/2+q,cy-al/2+q,cx+an/2-q,cy+al/2-q,{fill:LUZ,stroke:OSC,lw:2});h.rect(cx-.6,cy-al/2+q,cx+.6,cy+al/2-q,{fill:CR});h.rect(cx-an/2+q,cy-.6,cx+an/2-q,cy+.6,{fill:CR})};
+  const pest=(pa,pb,t0,t1,prof=8)=>{const L=Math.hypot(pb[0]-pa[0],pb[1]-pa[1]),ux=(pb[0]-pa[0])/L,uy=(pb[1]-pa[1])/L;let nx=uy,ny=-ux;if(ny>0){nx=-nx;ny=-ny}const q=[t0,t1].map(t=>[pa[0]+ux*L*t,pa[1]+uy*L*t]),pts=[q[0],[q[0][0]+ux*4+nx*prof,q[0][1]+uy*4+ny*prof],[q[1][0]-ux*4+nx*prof,q[1][1]-uy*4+ny*prof],q[1]];h.solapa(pts,false);h.pliegue(q[0],q[1]);h.corte([pa,q[0],pts[1],pts[2],q[1],pb],false)};
+  for(let i=0;i<4;i++){const xa=xs[i],xb=xs[i+1],fr=i%2===0,cx=(xa+xb)/2;h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],fr?'p1':'p2');if(i)h.pliegue([xa,y1],[xa,y2]);const fl=fr?p*.7:p*.5,fo=[[xa+2,y2],[xa+5,y2+fl],[xb-5,y2+fl],[xb-2,y2]];h.cara(fo,'aletas');h.corte(fo,false);h.pliegue([xa,y2],[xb,y2]);
+    if(fr){const ap=[cx,y1-gh];h.cara([[xa,y1],[xb,y1],ap],'p1');pest([xa,y1],ap,.2,.9);pest([xb,y1],ap,.2,.9)}else{const s_=[[xa,y1],[xa+4,y1-lg],[xb-4,y1-lg],[xb,y1]];h.solapa(s_,false);h.pliegue(s_[0],s_[3]);h.corte(s_,false)}}
+  const e=Math.min(w/54,alto/68),cx=w/2,pc=cx-8*e,pa=18*e,ph=31*e,arc=[];for(let t=0;t<=20;t++)arc.push([pc+pa/2*Math.cos(Math.PI*t/20),y2-ph+pa/2-pa/2*Math.sin(Math.PI*t/20)]);
+  const g=(pa/2+2*e)/(pa/2),cy0=y2-ph+pa/2;h.poly([[pc+pa/2+2*e,y2],...arc.map(([x,y])=>[pc+(x-pc)*g,cy0+(y-cy0)*g]),[pc-pa/2-2*e,y2]],{fill:CR,stroke:OSC,lw:2});
+  h.poly([[pc+pa/2,y2],...arc,[pc-pa/2,y2]],{fill:T,stroke:OSC,lw:4});for(const [a,b] of [[-6,-1.2],[1.2,6]])h.rect(pc+a*e,y2-13*e,pc+b*e,y2-3*e,{stroke:ORO,lw:3});h.disco(pc+5.5*e,y2-16*e,1.1*e,{fill:ORO,stroke:OSC,lw:2});
+  h.medallon(pc,y2-ph+10*e,13*e,3);ventana(cx+15*e,y2-21*e,13*e,14*e);h.medallon(cx,y1-gh*.3,Math.min(18,gh*.43),7);
+  for(const i of [1,3])ventana((xs[i]+xs[i+1])/2,y1+alto*.45,Math.min(22,p*.48),Math.min(26,alto*.38));
+  const cb=(xs[2]+xs[3])/2;h.medallon(cb,y1+alto/2,Math.min(w*.74,alto*.6),12);h.medallon(cb,y1-gh*.3,Math.min(18,gh*.43),16);
+  const xr=xs[4],sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false)}
+function casaTecho(h,m){const ta=m.p+8,tl=Math.hypot(m.w/2,m.gh)+5,r=[[0,0],[ta,0],[ta,2*tl],[0,2*tl]];h.cara(r,'tapa');h.corte(r);h.pliegue([0,tl],[ta,tl]);for(const y of [2.5,2*tl-2.5])h.linea([[0,y],[ta,y]],ORO,5);for(const dx of [-2.5,2.5])h.disco(ta/2+dx,tl,.8,{fill:'#fff',stroke:OSC,lw:3})}
+function lechera(h,m){const w=m.w,b=m.alto,ts=12,g=w*.6,f=w/2,tab=13,yt=0,y1=ts,y2=y1+g,y3=y2+b,y4=y3+f;
+  for(let i=0;i<4;i++){const x=i*w,lado=i%2;h.cara([[x,yt],[x+w,yt],[x+w,y1],[x,y1]],'det');h.cara([[x,y1],[x+w,y1],[x+w,y2],[x,y2]],'tapa');h.cara([[x,y2],[x+w,y2],[x+w,y3],[x,y3]],lado?'p2':'p1');h.cara([[x+2,y3],[x+w-2,y3],[x+w-4,y4],[x+4,y4]],'aletas');h.corte([[x+2,y3],[x+4,y4],[x+w-4,y4],[x+w-2,y3]],false);
+    for(const yy of [y1,y2,y3])h.pliegue([x,yy],[x+w,yy]);if(i)h.pliegue([x,yt],[x,y3]);
+    if(lado){h.pliegue([x,y2],[x+w/2,y1]);h.pliegue([x+w,y2],[x+w/2,y1]);h.pliegue([x+w/2,yt],[x+w/2,y1])}else h.medallon(x+w/2,y2+b/2,Math.min(w*.77,b*.5),i)}
+  const xr=4*w,sol=[[xr,y1+2],[xr+tab,y1+6],[xr+tab,y3-6],[xr,y3-2]];h.solapa(sol);h.pliegue([xr,y1],[xr,y3]);h.corte([[0,y3],[0,yt],[xr,yt],[xr,y1+2],sol[1],sol[2],[xr,y3-2],[xr,y3]],false)}
+function bolsita(h,m){const a=m.w,p=m.p,cu=m.alto,fo=p,man=40,tab=13,yt=0,y1=man,y2=y1+cu,xs=[0,a,a+p,2*a+p,2*a+2*p];
+  for(let i=0;i<4;i++){const xa=xs[i],xb=xs[i+1],fr=i%2===0,fl=fr?fo:fo-6;h.cara([[xa,y1],[xb,y1],[xb,y2],[xa,y2]],fr?'p1':'p2');h.cara([[xa+2,y2],[xb-2,y2],[xb-4,y2+fl],[xa+4,y2+fl]],'aletas');h.corte([[xa+2,y2],[xa+4,y2+fl],[xb-4,y2+fl],[xb-2,y2]],false);h.pliegue([xa,y2],[xb,y2]);if(i)h.pliegue([xa,y1],[xa,y2]);
+    if(fr){const r=10,arr=[[xa,y1],[xa,yt+r],...arco([xa,yt+r],[xa+r,yt],-3,8),...arco([xb-r,yt],[xb,yt+r],-3,8),[xb,y1]];h.cara(arr,'tapa');h.corte(arr,false);h.pliegue([xa,y1],[xb,y1]);const cx=(xa+xb)/2,mw=Math.min(17,a*.3);h.rrect(cx-mw,yt+12,cx+mw,yt+26,7,{fill:'#fff',stroke:OSC,lw:4});h.medallon(cx,y1+cu/2,Math.min(a*.7,cu*.52),4+i)}
+    else{h.corte([[xa,y1],[xb,y1]],false);h.pliegue([(xa+xb)/2,y1],[(xa+xb)/2,y2])}}
+  const xr=xs[4],sol=[[xr,y1+3],[xr+tab,y1+8],[xr+tab,y2-8],[xr,y2-3]];h.solapa(sol);h.pliegue([xr,y1],[xr,y2]);h.corte([[xr,y1],...sol,[xr,y2]],false);h.corte([[0,y1],[0,y2]],false)}
+function almohada(h,m){const W=m.w,L=m.alto,fl=W*.18,tab=13;
+  for(let i=0;i<2;i++){const xa=i*W,xb=xa+W,ar=arco([xa,0],[xb,0],-fl),ab=arco([xb,L],[xa,L],-fl);h.cara([...ar,...ab],i?'p2':'p1');h.corte(ar,false);h.corte(ab,false);for(const q of [arco([xa,0],[xb,0],fl),arco([xb,L],[xa,L],fl)])for(let k=0;k<q.length-1;k+=2)h.pliegue(q[k],q[k+1]);h.medallon((xa+xb)/2,L/2,Math.min(W*.7,L*.36),8+i*3)}
+  const xr=2*W,sol=[[xr,3],[xr+tab,10],[xr+tab,L-10],[xr,L-3]];h.solapa(sol);h.pliegue([W,0],[W,L]);h.pliegue([xr,0],[xr,L]);h.corte([[xr,0],...sol,[xr,L]],false);h.corte([[0,0],[0,L]],false)}
+function pochoclera(h,m){const wb=m.base,wt=Math.max(m.boca,m.base+2),alto=m.alto,tab=12,fl=wb*.48,sl=Math.hypot((wt-wb)/2,alto),Rb=sl*wb/(wt-wb),Rt=Rb+sl,be=2*Math.asin(wt/2/Rt),P=(R,t)=>[R*Math.sin(t),Rt-R*Math.cos(t)];
+  for(let i=0;i<4;i++){const a0=(i-2)*be,a1=a0+be,am=(a0+a1)/2,c=[P(Rt,a0),P(Rt,a1),P(Rb,a1),P(Rb,a0)];h.cara(c,i%2?'p2':'p1');h.corte([c[0],c[1]],false);const d=3/Rb,fo=[P(Rb,a0+d),P(Rb,a1-d),P(Rb-fl,a1-2.5*d),P(Rb-fl,a0+2.5*d)];h.cara(fo,'aletas');h.corte([fo[1],fo[2],fo[3],fo[0]],false);h.pliegue(c[3],c[2]);if(i)h.pliegue(c[0],c[3]);if(i%2===0)h.medallon(...P((Rt+Rb)/2+4,am),Math.min(40,wb*.87),2+i*5,-am*180/Math.PI)}
+  const a0=-2*be,a1=2*be,dt=tab/Rt,sol=[P(Rt-4,a1),P(Rt-10,a1+dt),P(Rb+10,a1+dt*Rt/Rb*.8),P(Rb+4,a1)];h.solapa(sol,false);h.pliegue(P(Rt,a1),P(Rb,a1));h.corte([P(Rt,a1),...sol,P(Rb,a1)],false);h.corte([P(Rt,a0),P(Rb,a0)],false)}
+function cono(h,m){const R=m.alto,ab=rad(Math.min(170,m.ap/10)/2),banda=R*.14,P=(r,t)=>[r*Math.sin(t),R-r*Math.cos(t)],ths=[];for(let i=0;i<=60;i++)ths.push(-ab+2*ab*i/60);
+  h.cara([[0,R],...ths.map(t=>P(R,t))],'p1');h.cara([...ths.map(t=>P(R,t)),...ths.slice().reverse().map(t=>P(R-banda,t))],'det');h.linea(ths.map(t=>P(R-banda,t)),ORO,6);h.medallon(...P(R*.62,0),Math.min(48,2*R*.62*Math.sin(ab)*.72),9);
+  const dt=rad(5),sol=[P(R-6,ab),P(R-14,ab+dt),P(26,ab+dt*1.6),P(10,ab)];h.solapa(sol,false);h.pliegue([0,R],P(R,ab));h.corte([[0,R],...ths.map(t=>P(R,t)),...sol,[0,R]],false)}
+/* ---------- armado de hojas ---------- */
+const OV=10;
+function trozos(cajas,W,H){const maxW=W-12,maxH=H-27,its=[];let nt=0;
+  for(const c of cajas){if(c.w<=maxW+.01&&c.h<=maxH+.01){its.push({c,w:c.w,h:c.h});continue}
+    const nc=Math.max(1,Math.ceil((c.w-OV)/(maxW-OV)-1e-6)),nr=Math.max(1,Math.ceil((c.h-OV)/(maxH-OV)-1e-6)),tw=(c.w+(nc-1)*OV)/nc,th=(c.h+(nr-1)*OV)/nr;
+    for(let r=0;r<nr;r++)for(let q=0;q<nc;q++){nt++;its.push({c,w:tw,h:th,t:{x:q*(tw-OV),y:r*(th-OV),der:q<nc-1,aba:r<nr-1,izq:q>0,arr:r>0}})}}
+  return {its,nt}}
+function empaquetar(its,W,H){const x0=6,y0=8,maxW=W-12,maxH=H-27,gap=6,hojas=[];let cur=null,x,y,fila;
+  for(const c of its){if(cur&&x+c.w>x0+maxW+.01){x=x0;y+=fila+gap;fila=0}if(!cur||y+c.h>y0+maxH+.01){cur=[];hojas.push(cur);x=x0;y=y0;fila=0}cur.push({c,x,y});x+=c.w+gap;fila=Math.max(fila,c.h)}
+  for(const hj of hojas){const ancho=Math.max(...hj.map(q=>q.x+q.c.w))-x0,dx=(maxW-ancho)/2;hj.forEach(q=>q.x+=dx)}return hojas}
+function medir(fn){const r=new Rec();fn(r);return {fn,w:r.a[2]-r.a[0],h:r.a[3]-r.a[1],x:r.a[0],y:r.a[1],meds:r.meds,ks:r.ks}}
+function armar(){const F=FORMAS[ST.forma],m={};for(const [k,,d] of F.campos){const raw=ST.m[k];if(Array.isArray(d))m[k]=parseInt(raw)||0;else if(typeof d==='string')m[k]=String(raw==null?d:raw);else{const v=parseFloat(String(raw).replace(',','.'));m[k]=(isFinite(v)&&v>0?v:d)*10}}
+  const [L,C]=ST.hoja==='A3'?[420,297]:[297,210];let mejor=null;
+  for(const piezas of F.variantes(m)){const cajas=piezas.map(medir);let m0=0;for(const c of cajas){c.mi0=m0;m0+=c.meds.length}
+    for(const [W,H] of [[L,C],[C,L]]){const {its,nt}=trozos(cajas,W,H),hs=empaquetar(its,W,H),sc=nt*100+hs.length;if(!mejor||sc<mejor.sc)mejor={hs,W,H,cajas,sc,nt}}
+    if(mejor.nt===0)break}
+  if(mejor.hs.length>24)return {error:'Con esas medidas saldrían '+mejor.hs.length+' hojas: revisá los números (van en centímetros).'};
+  const meds=mejor.cajas.flatMap(c=>c.meds);RUN={mi:0,main:meds.indexOf(Math.max(...meds)),ks:mejor.cajas.flatMap(c=>c.ks)};
+  const dpi=ST.hoja==='A3'&&navigator.maxTouchPoints>0?220:300,n=mejor.hs.length,tit=`${ST.nom||F.n} · ${nomCols()}`+(ST.cliente?` · ${ST.cliente}`:'');
+  const hojas=mejor.hs.map((hj,i)=>{const h=new Hoja(mejor.W,mejor.H,dpi);for(const q of hj){const it=q.c,c=it.c,t=it.t;RUN.mi=c.mi0;h.ox=q.x-c.x-(t?t.x:0);h.oy=q.y-c.y-(t?t.y:0);if(t){h.recorte=[q.x,q.y,it.w,it.h];h.rec(h.recorte)}c.fn(h);if(t){h.x.restore();h.recorte=null;h.uniones.push({x:q.x,y:q.y,w:it.w,h:it.h,t})}}h.cerrar(tit,(n>1?`Hoja ${i+1} de ${n}. `:'')+F.pasos(m));return h});
+  return {hojas,W:mejor.W,H:mejor.H,nt:mejor.nt}}
+/* ---------- salida ---------- */
+const jpeg=c=>new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));
+const nomCols=()=>ST.cols.map(n=>COLS[n].t.nombre).slice(0,2).join(' + ')+(ST.cols.length>2?' y más':'');
+function nombre(){return (((ST.nom||FORMAS[ST.forma].n)+' '+nomCols()+(ST.cliente?' '+ST.cliente:'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w ()-]/g,'').trim())}
+async function pdf(){const enc=new TextEncoder(),partes=[],off=[];let pos=0;const put=d=>{const u=typeof d==='string'?enc.encode(d):d;partes.push(u);pos+=u.length};const obj=(n,cuerpo)=>{off[n]=pos;put(`${n} 0 obj\n`);cuerpo();put('\nendobj\n')};
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const n=SHEETS.length,kids=SHEETS.map((_,i)=>`${3+i*3} 0 R`).join(' ');
+  obj(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>put(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
+  for(let i=0;i<n;i++){const s=SHEETS[i],wp=(s.Wmm/25.4*72).toFixed(2),hp=(s.Hmm/25.4*72).toFixed(2),b=new Uint8Array(await s.blob.arrayBuffer()),cont=`q ${wp} 0 0 ${hp} 0 0 cm /I Do Q`,a=3+i*3;
+    obj(a,()=>put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wp} ${hp}] /Resources << /XObject << /I ${a+2} 0 R >> >> /Contents ${a+1} 0 R >>`));
+    obj(a+1,()=>put(`<< /Length ${cont.length} >>\nstream\n${cont}\nendstream`));
+    obj(a+2,()=>{put(`<< /Type /XObject /Subtype /Image /Width ${s.c.width} /Height ${s.c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${b.length} >>\nstream\n`);put(b);put('\nendstream')})}
+  const total=2+n*3,xref=pos;put(`xref\n0 ${total+1}\n0000000000 65535 f \n`);for(let i=1;i<=total;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');put(`trailer\n<< /Size ${total+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(partes,{type:'application/pdf'})}
+function bajar(blob,nom){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+let turno=0,tm=null;
+function pedir(){clearTimeout(tm);tm=setTimeout(render,350)}
+async function render(){const yo=++turno,av=$('#aviso');if(!ST.tema||!Object.keys(ST.papel).length)return;av.className='';av.textContent='Armando el molde…';await new Promise(r=>setTimeout(r,20));
+  let res;try{res=armar()}catch(e){console.error(e);res={error:'Algo falló al armar: '+e.message}}
+  for(const b of ['#bpdf','#bjpg','#bshare'])$(b).disabled=true;
+  if(res.error){av.className='mal';av.textContent=res.error;$('#hojas').innerHTML='';SHEETS=[];return}
+  const sh=[];for(const h of res.hojas)sh.push({c:h.c,Wmm:res.W,Hmm:res.H,blob:await jpeg(h.c)});if(yo!==turno)return;SHEETS=sh;
+  const box=$('#hojas');box.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));box.innerHTML='';sh.forEach((s,i)=>{const im=new Image();im.alt='Hoja '+(i+1);im.src=URL.createObjectURL(s.blob);box.appendChild(im)});
+  av.textContent=`Listo: ${sh.length} hoja${sh.length>1?'s':''} ${ST.hoja} ${res.W>res.H?(sh.length>1?'apaisadas':'apaisada'):(sh.length>1?'verticales':'vertical')}`+(ST.marca?' · con marca de agua':'')+(res.nt?' · las partes grandes van divididas, con franja de unión para pegar':'')+'. Imprimir al 100 %, sin «ajustar a la página».';
+  for(const b of ['#bpdf','#bjpg','#bshare'])$(b).disabled=false;pintarStks()}
+/* ---------- interfaz ---------- */
+function mini(el,num,stem){const c=COLS[num],n=c.t.pp.length,i=c.t.pp.indexOf(stem);el.style.backgroundImage=`url(${c.sprite.src})`;el.style.backgroundSize=`${n*100}% 100%`;el.style.backgroundPosition=`${n>1?i/(n-1)*100:0}% 0`}
+function swatch(el,p){if(p&&p.col&&COLS[p.col])mini(el,p.col,p.stem);else{el.style.backgroundImage='none';el.style.backgroundColor=p&&p.color?p.color:'#eee'}}
+function pintarSlots(){const F=FORMAS[ST.forma],box=$('#slots');box.innerHTML='';if(!F.slots.includes(ST.slot))ST.slot=F.slots[0];for(const s of F.slots){const b=document.createElement('button');b.type='button';b.className='slot';b.setAttribute('aria-pressed',s===ST.slot);b.innerHTML='<i></i>'+SLOTS[s];swatch(b.firstChild,ST.papel[s]);b.onclick=()=>{ST.slot=s;pintarSlots()};box.appendChild(b)}}
+async function asignar(slot,num,stem){const c=COLS[num];if(!c.t.pp.includes(stem))stem=c.t.pp[0];const img=await (c.pap[stem]||(c.pap[stem]=abrir(`d/${num}/${stem}.enc`)));img._rep=!!(c.t.rep&&c.t.rep.includes(stem));img._an=c.t.an||0;ST.papel[slot]={img,col:num,stem}}
+function pintarPaps(){const box=$('#paps');box.innerHTML='';for(const num of ST.cols){const c=COLS[num],h=document.createElement('h3');h.textContent=c.t.nombre;box.appendChild(h);const g=document.createElement('div');g.className='paps';
+    for(const stem of c.t.pp){const b=document.createElement('button');b.type='button';b.className='pap';b.setAttribute('aria-label','Papel de '+c.t.nombre);b.innerHTML='<i></i>';mini(b.firstChild,num,stem);b.onclick=async()=>{const sl=ST.slot;b.style.opacity=.5;await asignar(sl,num,stem);b.style.opacity=1;pintarSlots();pedir()};g.appendChild(b)}box.appendChild(g)}}
+function pintarCols(){const box=$('#cols');box.innerHTML='';for(const num of ST.cols){const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=`${COLS[num].t.nombre}${ST.cols.length>1?' <b aria-hidden="true">×</b>':''}`;b.title=ST.cols.length>1?'Quitar esta colección':'';b.onclick=()=>quitarCol(num);box.appendChild(b)}
+  const sel=$('#tema');[...sel.options].forEach(o=>o.disabled=ST.cols.includes(o.value));sel.disabled=ST.cols.length>=4;sel.options[0].textContent=ST.cols.length>=4?'Ya elegiste 4 (quitá una para cambiar)':'＋ Agregar colección…';try{localStorage.setItem('taller-cols',JSON.stringify(ST.cols))}catch(e){}}
+const DEF0={p1:'A',p2:'C',tapa:'B',det:'D',aletas:'H'};
+async function agregarCol(num){if(!num||ST.cols.includes(num)||ST.cols.length>=4)return;const t=TEMAS.find(x=>x.num===num);if(!t)return;const av=$('#aviso');av.className='';av.textContent='Trayendo la colección '+t.nombre+'…';
+  if(!COLS[num]){const [sprite,...stks]=await Promise.all([abrir(`d/${num}/t.enc`),...Array.from({length:t.ns},(_,i)=>abrir(`d/${num}/s${String(i).padStart(2,'0')}.enc`))]);const c=COLS[num]={t,sprite,stks,pap:{}};stks.forEach(im=>im._col=c)}
+  ST.cols.push(num);ST.tema=COLS[ST.cols[0]].t;const F=FORMAS[ST.forma];for(const s of Object.keys(SLOTS))if(!ST.papel[s])await asignar(s,num,'p'+(F.def[s]||DEF0[s]));
+  pintarCols();pintarSlots();pintarPaps();pedir()}
+async function quitarCol(num){if(ST.cols.length<2)return;ST.cols=ST.cols.filter(n=>n!==num);ST.tema=COLS[ST.cols[0]].t;const F=FORMAS[ST.forma];for(const s of Object.keys(SLOTS))if(ST.papel[s]&&ST.papel[s].col===num)await asignar(s,ST.cols[0],'p'+(F.def[s]||DEF0[s]));
+  ST.asig=ST.asig.map(v=>v instanceof Image&&v._col===COLS[num]?undefined:v);pintarCols();pintarSlots();pintarPaps();pedir()}
+function miniMed(el,v){el.style.backgroundImage=v==='logo'?`url(${ST.logo.src})`:v instanceof Image?`url(${v.src})`:'none';el.textContent=v==='texto'?'Aa':v==='nada'?'—':v==='blanco'?'○':''}
+function pintarStks(){const n=RUN.ks.length,mb=$('#meds'),box=$('#stks');mb.innerHTML='';box.innerHTML='';if(ST.ma>=n)ST.ma=0;$('#medbox').hidden=!ST.med||!n;if(!n)return;
+  for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.className='slot med';b.setAttribute('aria-pressed',i===ST.ma);b.innerHTML='<i></i>Medallón '+(i+1);miniMed(b.firstChild,valorMed(i,RUN.ks[i]));b.onclick=()=>{ST.ma=i;pintarStks()};mb.appendChild(b)}
+  const act=valorMed(ST.ma,RUN.ks[ST.ma]),poner=v=>{ST.asig[ST.ma]=v;ST.ma=(ST.ma+1)%n;pintarStks();pedir()};
+  const esp=(et,v,ok)=>{if(!ok)return;const b=document.createElement('button');b.type='button';b.className='stk esp';b.setAttribute('aria-pressed',act===v);b.textContent=et;b.onclick=()=>poner(v);box.appendChild(b)};
+  if(n>1){const t=document.createElement('button');t.type='button';t.className='mini';t.style.gridColumn='1/-1';t.textContent='Poner lo mismo en todos';t.onclick=()=>{ST.asig=Array.from({length:n},()=>act);pintarStks();pedir()};box.appendChild(t)}esp('Vacío','nada',true);esp('En blanco','blanco',true);esp('Texto','texto',!!ST.texto.trim());esp('Logo','logo',!!ST.logo);
+  for(const num of ST.cols){const c=COLS[num];if(!c.stks.length)continue;if(ST.cols.length>1){const h=document.createElement('h3');h.textContent=c.t.nombre;box.appendChild(h)}
+    c.stks.forEach((im,i)=>{const b=document.createElement('button');b.type='button';b.className='stk';b.setAttribute('aria-pressed',act===im);b.setAttribute('aria-label','Sticker '+(i+1)+' de '+c.t.nombre);b.innerHTML=`<img src="${im.src}" alt="">`;b.onclick=()=>poner(im);box.appendChild(b)})}}
+const GRUPOS=[
+ {g:'K1 · Clásicas',it:[['lechera'],['bolsita'],['almohada'],['caja','Cubo con tapa'],['pochoclera'],['cono']]},
+ {g:'K2 · Tapas y cierres',it:[['tapasep'],['fosforos'],['ventana'],['petalos'],['cofre'],['explosion']]},
+ {g:'K3 · Dulces y fiesta',it:[['cupcake'],['porcion'],['caramelo'],['china'],['canasta'],['maletin']]},
+ {g:'K4 · Formas geométricas',it:[['hexagonal'],['octogonal'],['piramide'],['prisma'],['tubo'],['bandeja']]},
+ {g:'K5 · Formas con encanto',it:[['corazonc'],['estrella'],['casita'],['personaje'],['carterita'],['bolsa']]},
+ {g:'K6 · Escritorio',it:[['agenda'],['senalador'],['lapicero'],['libro'],['tarjeta'],['sobre']]},
+ {g:'K7 · Etiquetas y deco',it:[['etiquetas'],['rotulos'],['tags'],['faja'],['banderin'],['sorbete']]},
+ {g:'Medidas listas',it:[['caja','Caja para vela',{w:6.2,p:6.2,alto:7.6}],['ventana','Vela con ventana',{w:6.2,p:6.2,alto:7.6}],['caja','Caja para jabón',{w:9,p:6,alto:3}],['tubo','Tubo para vela'],['faja','Faja para jabón',{w:25,alto:3.5}],
+   ['tapasep','Make up 5 productos',{w:12,p:8.5,alto:4,tapa:2.2}],['tapasep','Make up 10 productos',{w:16,p:10,alto:4.2,tapa:2.2}],['tapasep','Make up 15 productos',{w:20,p:14,alto:5,tapa:2.5}],['tapasep','Make up 20 productos',{w:24,p:16,alto:5.5,tapa:2.5}],
+   ['ventana','Ventana de corazón',{w:8,p:8,alto:5,vent:1}],['fosforos','Cajón para bombones',{w:8,p:8,alto:3}],['etiquetas','Toppers',{d:5,cant:12}],['banderin','Banderín «Te amo»',{txt:'TE AMO ♥'}],['faja','Servilletero',{w:12,alto:4}],
+   ['prisma','Caja para lápices',{w:4,alto:19}],['bolsita','Bolsa para botella',{w:9,p:9,alto:30}],['tarjeta','Tarjetita',{w:7,alto:5}]]}];
+function pintarFormas(){const gb=$('#grupos'),fb=$('#formas');gb.innerHTML='';fb.innerHTML='';GRUPOS.forEach((G,gi)=>{const b=document.createElement('button');b.type='button';b.textContent=G.g;b.setAttribute('aria-pressed',gi===ST.gv);b.onclick=()=>{ST.gv=gi;pintarFormas()};gb.appendChild(b)});
+  GRUPOS[ST.gv].it.forEach(([f,n],ii)=>{const F=FORMAS[f],b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',ST.gv===ST.gi&&ii===ST.ii);b.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true">${F.ico}</svg>${n||F.n}`;b.onclick=()=>usar(ST.gv,ii);fb.appendChild(b)})}
+function usar(gi,ii){ST.gi=ST.gv=gi;ST.ii=ii;const [f,n,m]=GRUPOS[gi].it[ii];ponerForma(f,{n:n||FORMAS[f].n,m:m||{}})}
+function ponerForma(f,pre){pre=pre||{n:FORMAS[f].n,m:{}};ST.forma=f;ST.nom=pre.n;const F=FORMAS[f];pintarFormas();ST.m={};ST.asig=[];ST.ma=0;const box=$('#medidas');box.innerHTML='';
+  for(const [k,et,d] of F.campos){const l=document.createElement('label'),v=pre.m[k]!==undefined?pre.m[k]:(Array.isArray(d)?0:d);
+    if(Array.isArray(d)){l.innerHTML=`${et}<select id="m-${k}">${d.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select>`;const e=l.querySelector('select');e.value=v;e.onchange=()=>{ST.m[k]=e.value;pedir()}}
+    else if(typeof d==='string'){l.innerHTML=`${et}<input type="text" id="m-${k}" maxlength="30">`;l.style.gridColumn='1/-1';const e=l.querySelector('input');e.value=v;e.oninput=()=>{ST.m[k]=e.value;pedir()}}
+    else{l.innerHTML=`${et}${['ap','n','cant'].includes(k)?'':' (cm)'}<input type="number" id="m-${k}" inputmode="decimal" step="0.1" min="0.5" value="${v}">`;l.querySelector('input').oninput=e=>{ST.m[k]=e.target.value;pedir()}}
+    box.appendChild(l);ST.m[k]=v}
+  $('#ayuda').textContent=F.ayuda;pintarSlots();pedir()}
+async function inicio(){await entrar();TEMAS=await (await fetch('temas.json',{cache:'no-cache'})).json();
+
+  const sel=$('#tema');for(const t of TEMAS){const o=document.createElement('option');o.value=t.num;o.textContent=t.nombre;sel.appendChild(o)}sel.onchange=async()=>{const v=sel.value;sel.value='';await agregarCol(v)};
+  let ini=[];try{ini=JSON.parse(localStorage.getItem('taller-cols')||'[]')}catch(e){}ini=ini.filter(n=>TEMAS.some(t=>t.num===n)).slice(0,4);if(!ini.length)ini=[(TEMAS.find(t=>/navidad vintage/i.test(t.nombre))||TEMAS[0]).num];
+  document.querySelectorAll('#hoja button').forEach(b=>b.onclick=()=>{ST.hoja=b.dataset.v;document.querySelectorAll('#hoja button').forEach(o=>o.setAttribute('aria-pressed',o===b));pedir()});
+  $('#liso').oninput=e=>{ST.papel[ST.slot]={color:e.target.value};pintarSlots();pedir()};
+  $('#conmed').onchange=e=>{ST.med=e.target.checked;pintarStks();pedir()};$('#texto').oninput=e=>{ST.texto=e.target.value;const hay=ST.asig.includes('texto');if(ST.texto.trim()&&!hay)ST.asig[RUN.main>=0?RUN.main:0]='texto';if(!ST.texto.trim())ST.asig=ST.asig.map(v=>v==='texto'?undefined:v);pedir()};$('#cliente').oninput=e=>{ST.cliente=e.target.value.trim();pedir()};$('#marca').onchange=e=>{ST.marca=e.target.checked;pedir()};
+  $('#blogo').onclick=()=>$('#flogo').click();$('#flogo').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.src=URL.createObjectURL(f);await im.decode();ST.logo=im;ST.asig[ST.ma]='logo';$('#bsinlogo').hidden=false;pedir()};$('#bsinlogo').onclick=()=>{ST.logo=null;ST.asig=ST.asig.map(v=>v==='logo'?undefined:v);$('#bsinlogo').hidden=true;$('#flogo').value='';pedir()};
+  $('#bpdf').onclick=async()=>bajar(await pdf(),nombre()+'.pdf');
+  $('#bjpg').onclick=()=>SHEETS.forEach((s,i)=>bajar(s.blob,nombre()+(SHEETS.length>1?` hoja ${i+1}`:'')+'.jpg'));
+  if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]})){$('#bshare').hidden=false;$('#bshare').onclick=async()=>{try{await navigator.share({files:[new File([await pdf()],nombre()+'.pdf',{type:'application/pdf'})]})}catch(e){}}}
+  document.querySelectorAll('#modo button').forEach(b=>b.onclick=()=>ponerModo(b.dataset.v));
+  const aspecto=v=>{if(v==='claro')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=v;document.querySelectorAll('#aspecto button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.v===v));try{localStorage.setItem('taller-aspecto',v)}catch(e){}};aspecto(document.documentElement.dataset.tema||'claro');document.querySelectorAll('#aspecto button').forEach(b=>b.onclick=()=>aspecto(b.dataset.v));
+  let cer=[];try{cer=JSON.parse(localStorage.getItem('taller-cerrados')||'[]')}catch(e){}document.querySelectorAll('details.sec').forEach(d=>{if(cer.includes(d.dataset.k))d.open=false;d.addEventListener('toggle',()=>{try{localStorage.setItem('taller-cerrados',JSON.stringify([...document.querySelectorAll('details.sec:not([open])')].map(x=>x.dataset.k)))}catch(e){}})});$('#enl-q').oninput=pintarEnlaces;
+  usar(0,3);for(const n of ini)await agregarCol(n)}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+inicio().catch(e=>{console.error(e);$('#aviso').className='mal';$('#aviso').textContent='No pude abrir el taller: '+e.message});
+</script>
+</body>
+</html>
